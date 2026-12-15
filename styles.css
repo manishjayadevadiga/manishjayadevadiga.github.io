@@ -15,3 +15,43 @@
 @media(max-width:900px){nav{gap:14px}.hero{gap:35px}.skills-grid{grid-template-columns:repeat(4,1fr)}.project-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:680px){.site-header{min-height:65px}.menu-toggle{display:block;margin-left:auto}nav{display:none;position:absolute;top:65px;left:0;right:0;padding:17px 6vw;background:#fffdf8;flex-direction:column;border-bottom:1px solid var(--line)}nav.open{display:flex}.header-resume{font-size:10px;padding:8px}.hero{display:flex;flex-direction:column;align-items:stretch;padding:45px 0 80px;gap:20px}.hero h1{font-size:55px}.hero-art{min-height:350px}.profile-sheet{min-height:320px;padding:20px}.sheet-monogram{font-size:100px;margin-top:48px}.profile-note{right:0}.story-step,.story-step.reverse{grid-template-columns:45px 1fr;gap:13px}.step-marker{width:43px;height:43px}.story-line{left:21px}.step-art,.story-step.reverse .step-art{grid-column:2;grid-row:1;order:initial;height:130px}.step-copy,.story-step.reverse .step-copy{grid-column:2;grid-row:2;order:initial}.step-art-index{font-size:48px}.next-chapter{margin-left:58px;flex-wrap:wrap}.skills-grid{grid-template-columns:repeat(2,1fr)}.project-grid,.education-section{grid-template-columns:1fr}.experience-card{grid-template-columns:1fr;gap:7px}.site-footer{flex-direction:column}.hero-meta{gap:9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{transition:none}*{animation:none!important}}
+
+
+/* GOLD + CITRUS THEME — cache-busted palette correction */
+:root{
+  color-scheme:light;
+  --bg:#fffdf7;--panel:#ffffff;--panel2:#fff3d2;--ink:#28231e;
+  --muted:#71675d;--dim:#8b7d6e;--orange:#f0a51a;--orange2:#e8792b;
+  --line:#eee2cf;--cream:#fff5dc;
+}
+html,body{background:#fffdf7!important;color:#28231e!important}
+.site-header{background:rgba(255,253,247,.96)!important;border-color:#eee2cf!important}
+.brand-mark,.brand-dot,nav a:hover,.text-link,.eyebrow,.step-kicker,.note-label,
+.hero h1 span,.sheet-monogram span,.sheet-top i,.sheet-bottom b,.hero-meta b,
+.step-art-label,.experience-date,.project-links a{color:#e8792b!important}
+.pulse,.status-dot,.scroll-progress,.step-art-rule{background:#f0a51a!important}
+.header-resume{border-color:#f0a51a!important;color:#d97722!important}
+.btn-primary{background:#f0a51a!important;border-color:#f0a51a!important;color:#29231c!important}
+.btn-ghost{border-color:#e8d9c3!important}
+.hero h1 em{color:#d97722!important}
+.profile-sheet,.step-art,.skill-card,.project-card,.experience-card,.education-item{
+  border-color:#eee2cf!important;background:#fff!important
+}
+.profile-sheet:after,.step-art:after{border-color:#f2dfb6!important}
+.profile-note,.next-chapter{background:#fff3d2!important;border-color:#efd9a8!important}
+.sheet-bottom b,.story-tags span,.project-tech span{
+  border-color:#efd9a8!important;background:#fff9e9!important;color:#765b31!important
+}
+.step-marker{background:#fff3d2!important;border-color:#e9b64a!important;color:#d97722!important}
+.skill-card:hover{background:#fff3d2!important;border-color:#e8792b!important}
+.skill-icon{background:#fff0c4!important;color:#d97722!important}
+.project-visual{background:#fff0c4!important;border-color:#eee2cf!important}
+.project-visual-type{color:#d97722!important}
+.education-item{border-left-color:#e8792b!important}
+.contact-panel{background:#fff3d2!important;border-color:#efd9a8!important}
+.contact-decoration{color:#f0a51a18!important}
+.scroll-line{background:#efcf8b!important}
+.site-footer{border-color:#eee2cf!important}
+@media(prefers-color-scheme:dark){
+ html,body,.site-header,nav{background:#fffdf7!important;color:#28231e!important}
+}
