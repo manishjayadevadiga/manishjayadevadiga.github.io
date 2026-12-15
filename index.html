@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=compact-project-grid-2">
+  <link rel="stylesheet" href="styles.css?v=clean-grid-layout-20261215">
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
@@ -33,43 +33,34 @@
 
   <main>
     <section class="hero-section" id="home">
-      <div class="container">
-        <div class="row align-items-center gy-5">
-          <div class="col-lg-7 hero-copy reveal">
-            <div class="eyebrow"><span class="status-dot"></span> SOFTWARE DEVELOPER <span class="eyebrow-separator">/</span> UDUPI, INDIA</div>
-            <h1>Engineering reliable<br>software for <span>real-world</span><br>problems.</h1>
-            <p class="hero-lead">I'm Manish Jaya Devadiga — a software developer focused on building dependable applications, automation and backend systems with C#/.NET and SQL Server.</p>
-            <div class="hero-actions d-flex flex-wrap gap-3">
-              <a href="#projects" class="btn btn-primary-custom">Explore selected work <span>↘</span></a>
-              <a href="https://www.linkedin.com/in/manishjayadevadiga" target="_blank" rel="noreferrer" class="btn btn-outline-custom">LinkedIn <span>↗</span></a>
+      <div class="container hero-shell">
+        <div class="hero-topline"><span>INDEPENDENT SOFTWARE DEVELOPER</span><span>UDUPI, KARNATAKA, INDIA</span></div>
+        <div class="row g-0 hero-main">
+          <div class="col-lg-6 hero-copy">
+            <div class="hello-pill"><span class="hello-dot"></span> Hello, I'm Manish <span class="hello-wave">↗</span></div>
+            <h1>I build software<br>that makes work<br><span>work better.</span></h1>
+            <p class="hero-lead">Software developer working with C#/.NET, SQL Server and cloud technologies to create dependable applications, useful tools and streamlined workflows.</p>
+            <div class="hero-actions d-flex flex-wrap gap-2">
+              <a href="#contact" class="btn btn-primary-custom">Hire me <span>↗</span></a>
+              <a href="#projects" class="btn btn-dark-custom">See my projects <span>↘</span></a>
             </div>
-            <div class="hero-meta row g-3">
-              <div class="col-4"><strong>02<span>+</span></strong><small>Years in software</small></div>
-              <div class="col-4"><strong>03</strong><small>Selected projects</small></div>
-              <div class="col-4"><strong>01</strong><small>Team lead experience</small></div>
-            </div>
+            <div class="hero-availability"><span class="availability-dot"></span> Open to meaningful engineering conversations</div>
           </div>
-          <div class="col-lg-5 reveal">
-            <div class="code-window">
-              <div class="window-bar"><div class="window-dots"><i></i><i></i><i></i></div><span>developer.cs</span><span class="window-state">C#</span></div>
-              <div class="code-content">
-                <div class="code-line"><span class="line-no">01</span><span><b>public class</b> <em>Developer</em></span></div>
-                <div class="code-line"><span class="line-no">02</span><span>{</span></div>
-                <div class="code-line indent"><span class="line-no">03</span><span><b>public string</b> Name = <i>"Manish"</i>;</span></div>
-                <div class="code-line indent"><span class="line-no">04</span><span><b>public string</b> Focus = <i>"Building useful software"</i>;</span></div>
-                <div class="code-line indent"><span class="line-no">05</span><span><b>public string[]</b> Stack =</span></div>
-                <div class="code-line indent2"><span class="line-no">06</span><span>{ <i>"C#"</i>, <i>".NET"</i>, <i>"SQL"</i>, <i>"AWS"</i> };</span></div>
-                <div class="code-line"><span class="line-no">07</span><span>}</span></div>
-                <div class="code-divider"></div>
-                <div class="terminal-row"><span class="terminal-prompt">➜</span> <span>dotnet build</span><b>Build succeeded.</b></div>
-                <div class="terminal-row"><span class="terminal-prompt">➜</span> <span>git status</span><b class="clean-state">Working tree clean.</b></div>
-              </div>
-              <div class="window-footer"><span>MANISH JAYA DEVADIGA</span><span>BUILD · SHIP · IMPROVE</span></div>
+          <div class="col-lg-6 hero-profile">
+            <div class="profile-panel">
+              <div class="profile-panel-top"><span class="availability-pill"><i></i> Currently building</span><span class="profile-location">IND / 13.34° N</span></div>
+              <div class="profile-monogram-wrap"><div class="profile-orbit orbit-one"></div><div class="profile-orbit orbit-two"></div><div class="profile-monogram">M<span>.</span></div><div class="profile-side-note">SOFTWARE<br>ENGINEER<br><b>EST. 2023</b></div></div>
+              <div class="profile-panel-bottom"><div><span class="micro-label">FOCUS AREAS</span><strong>Backend · Automation · Cloud</strong></div><span class="profile-initials">MJD / 01</span></div>
             </div>
-            <div class="code-caption"><span class="caption-rule"></span> A practical mindset. A continuous learning curve.</div>
+            <div class="profile-caption"><span>01 — PROFILE</span><span>Engineering with intent.</span></div>
           </div>
         </div>
-        <div class="hero-bottom"><span>SCROLL TO EXPLORE</span><span class="hero-bottom-line"></span><span>01 / 06</span></div>
+        <div class="hero-stats row g-0">
+          <div class="col-6 col-md-3 stat-cell"><strong>2<span>+</span></strong><small>Years of experience</small></div>
+          <div class="col-6 col-md-3 stat-cell"><strong>3</strong><small>Selected projects</small></div>
+          <div class="col-6 col-md-3 stat-cell"><strong>3</strong><small>Engineers mentored</small></div>
+          <div class="col-6 col-md-3 stat-cell"><strong>.NET</strong><small>Core technology</small></div>
+        </div>
       </div>
     </section>
 
