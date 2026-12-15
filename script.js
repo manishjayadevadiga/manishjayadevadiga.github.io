@@ -41,9 +41,10 @@ $("year").textContent=new Date().getFullYear();
 const nav=$("mainNav"),menu=$("menuToggle");
 menu?.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open))});
 nav?.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>nav.classList.remove("open")));
+// Scroll reveals with a gentle stagger for grouped content.
 if("IntersectionObserver" in window){
  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.08});
- document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+ document.querySelectorAll(".reveal").forEach((el,index)=>{el.style.transitionDelay=(index%3)*75+"ms";observer.observe(el)});
 }else{document.querySelectorAll(".reveal").forEach(el=>el.classList.add("visible"))}
 const progress=$("scrollProgress"),fill=$("storyLineFill");
 function updateScroll(){
@@ -54,3 +55,46 @@ function updateScroll(){
 }
 addEventListener("scroll",updateScroll,{passive:true});updateScroll();
 renderProjects();
+
+// Pointer-responsive project cards: subtle tilt and a moving light, disabled on touch/reduced motion.
+const motionOK=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(motionOK && window.matchMedia("(hover: hover) and (pointer: fine)").matches){
+ document.querySelectorAll(".project-card").forEach(card=>{
+  card.addEventListener("pointermove",event=>{
+   const rect=card.getBoundingClientRect();
+   const x=(event.clientX-rect.left)/rect.width;
+   const y=(event.clientY-rect.top)/rect.height;
+   card.style.setProperty("--mx",(x*100)+"%");
+   card.style.setProperty("--my",(y*100)+"%");
+   card.style.transform="perspective(900px) rotateX("+((.5-y)*3)+"deg) rotateY("+((x-.5)*4)+"deg) translateY(-4px)";
+  });
+  card.addEventListener("pointerleave",()=>{card.style.transform="";card.style.setProperty("--mx","50%");card.style.setProperty("--my","50%")});
+ });
+}
+
+// Highlight the navigation item for the section currently in view.
+if("IntersectionObserver" in window){
+ const sectionObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    document.querySelectorAll(".navbar-nav .nav-link").forEach(link=>{
+     link.classList.toggle("active",link.getAttribute("href")==="#"+entry.target.id);
+    });
+   }
+  });
+ },{rootMargin:"-35% 0px -55% 0px"});
+ document.querySelectorAll("main section[id]").forEach(section=>sectionObserver.observe(section));
+}
+
+// The profile panel responds gently to pointer movement on desktop.
+const profilePanel=document.querySelector(".profile-panel");
+if(profilePanel&&motionOK&&window.matchMedia("(hover: hover) and (pointer: fine)").matches){
+ profilePanel.addEventListener("pointermove",event=>{
+  const rect=profilePanel.getBoundingClientRect();
+  const x=(event.clientX-rect.left)/rect.width-.5;
+  const y=(event.clientY-rect.top)/rect.height-.5;
+  profilePanel.style.transform="perspective(1000px) rotateX("+(-y*2)+"deg) rotateY("+(x*2)+"deg)";
+ });
+ profilePanel.addEventListener("pointerleave",()=>profilePanel.style.transform="");
+}
+
