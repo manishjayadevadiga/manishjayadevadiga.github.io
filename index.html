@@ -134,7 +134,7 @@
     </section>
 
     <section class="projects-section section-wrap" id="projects">
-      <div class="section-heading section-heading-row reveal"><div><p class="eyebrow">03 — THINGS I'VE BUILT</p><h2>Small ideas.<br><span>Real-world impact.</span></h2><p>A few projects from my learning and building journey.</p></div><button class="btn btn-outline" id="addProjectTop">＋ Add a project</button></div>
+      <div class="section-heading section-heading-row reveal"><div><p class="eyebrow">03 — THINGS I'VE BUILT</p><h2>Small ideas.<br><span>Real-world impact.</span></h2><p>A few projects from my learning and building journey.</p></div></div>
       <div class="project-grid" id="projectGrid"></div>
       <div class="project-tools"><button class="text-link" id="exportProjects">Export my project list ↓</button><label class="text-link import-label">Import project list ↑<input type="file" id="importProjects" accept="application/json" hidden></label><span class="project-note">Your additions are saved in this browser. Export to keep a backup or move them to another device.</span></div>
     </section>
@@ -157,18 +157,6 @@
   </main>
   <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark">&lt;/&gt;</span><span>MANISH<span class="brand-dot">.</span></span></a><p>Made with curiosity, caffeine & <span>♥</span></p><p>© <span id="year"></span> Manish Jaya Devadiga</p></footer>
 
-  <dialog id="projectDialog" class="project-dialog">
-    <form id="projectForm" method="dialog">
-      <div class="dialog-heading"><div><p class="eyebrow">ADD TO THE STORY</p><h2>New project</h2></div><button type="button" class="close-dialog" id="closeDialog" aria-label="Close">×</button></div>
-      <label>Project name<input name="title" required maxlength="70" placeholder="e.g. AI Study Assistant"></label>
-      <label>Short description<textarea name="description" required maxlength="240" rows="3" placeholder="What does it do? What did you build?"></textarea></label>
-      <label>Technologies <input name="tech" placeholder="C#, .NET, SQL Server"></label>
-      <div class="form-two"><label>GitHub URL<input name="github" type="url" placeholder="https://github.com/..."></label><label>Live demo URL<input name="demo" type="url" placeholder="https://..."></label></div>
-      <label>Image URL (optional)<input name="image" type="url" placeholder="https://..."></label>
-      <p class="form-hint">Projects are saved in this browser. Use “Export my project list” to back them up.</p>
-      <div class="dialog-actions"><button type="button" class="btn btn-ghost" id="cancelDialog">Cancel</button><button type="submit" class="btn btn-primary">Save project</button></div>
-    </form>
-  </dialog>
   <script src="script.js"></script>
 </body>
 </html>
