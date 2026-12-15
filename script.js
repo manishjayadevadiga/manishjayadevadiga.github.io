@@ -20,7 +20,7 @@ function renderProjects(){
  const grid=$("projectGrid");if(!grid)return;
  grid.replaceChildren();
  starterProjects.forEach(project=>{
-  const card=document.createElement("article");card.className="project-card";
+  const card=document.createElement("article");card.className="project-card col-12 col-md-6 col-lg-4";
   const visual=document.createElement("div");visual.className="project-visual";visual.innerHTML=art(project.kind);
   const content=document.createElement("div");content.className="project-content";
   const title=document.createElement("h3");title.textContent=project.title;
