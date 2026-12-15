@@ -5,12 +5,13 @@ const starterProjects=[
 ];
 const $=id=>document.getElementById(id);
 function art(kind){
- const shapes={
- dashboard:'<rect x="15" y="10" width="150" height="95" rx="8" fill="#edf2ec" stroke="#477453" stroke-width="2"/><path d="M35 85V60h20v25M75 85V43h20v42M115 85V52h20v33" fill="#6f9977"/>',
- cloud:'<path d="M48 82H133Q158 82 158 60Q158 42 140 38Q132 11 105 17Q83 1 65 24Q39 18 33 44Q13 48 18 68Q22 82 48 82Z" fill="#dce9dc" stroke="#477453" stroke-width="3"/><path d="M89 45v45m-15-15 15 15 15-15" stroke="#477453" stroke-width="5" fill="none"/>',
- bus:'<path d="M20 77Q25 43 55 38H129Q145 38 153 60L160 83H20Z" fill="#d9b96b"/><rect x="43" y="46" width="35" height="24" fill="#355341"/><rect x="83" y="46" width="35" height="24" fill="#355341"/><circle cx="51" cy="84" r="11" fill="#344b3b"/><circle cx="132" cy="84" r="11" fill="#344b3b"/>'
+ const cards={
+ dashboard:["01","TASK AUTOMATION"],
+ cloud:["02","CLOUD INFRASTRUCTURE"],
+ bus:["03","REAL-TIME SYSTEM"]
  };
- return '<svg viewBox="0 0 180 120" aria-hidden="true">'+(shapes[kind]||'<rect x="35" y="15" width="110" height="90" rx="10" fill="#e8efe7" stroke="#477453"/><text x="90" y="70" fill="#477453" text-anchor="middle" font-size="28">&lt;/&gt;</text>')+'</svg>';
+ const [number,label]=cards[kind]||["","PROJECT"];
+ return '<span class="project-visual-index">'+number+'</span><span class="project-visual-type">'+label+'</span>';
 }
 function safeUrl(value){
  try{const url=new URL(value);return ["http:","https:"].includes(url.protocol)?url.href:""}catch{return ""}
