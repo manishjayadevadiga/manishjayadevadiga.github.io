@@ -6,9 +6,9 @@ const starterProjects=[
 const $=id=>document.getElementById(id);
 function art(kind){
  const images={
-  dashboard:{src:"https://mint.gg/free-3d-models/png/programmer-character.png?v=2026-12-09",alt:"3D programmer character holding a laptop"},
-  cloud:{src:"https://mint.gg/free-3d-models/png/office-worker-sitting-at-desk.png?v=2026-12-09",alt:"3D professional working at a desk"},
-  bus:{src:"https://mint.gg/free-3d-models/png/student-with-backpack.png?v=2026-12-09",alt:"3D student character with a backpack"}
+  dashboard:{src:"https://mint.gg/free-3d-models/png/man-in-streetwear.png?v=2026-12-09",alt:"3D programmer character holding a laptop"},
+  cloud:{src:"https://mint.gg/free-3d-models/png/indian-businessman-in-suit.png?v=2026-12-09",alt:"3D Indian male professional"},
+  bus:{src:"https://mint.gg/free-3d-models/png/indian-boy-character.png?v=2026-12-09",alt:"3D Indian boy character"}
  };
  const item=images[kind]||images.dashboard;
  return '<img src="'+item.src+'" alt="'+item.alt+'" loading="lazy">';
