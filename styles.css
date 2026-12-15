@@ -61,3 +61,12 @@ a,button{-webkit-tap-highlight-color:transparent}
 .project-card:hover .project-visual svg{transform:translateY(-3px) scale(1.035)}
 .project-visual-index,.project-visual-type{display:none}
 @media(max-width:767.98px){.section-art-wrap{width:78px;height:60px;right:14px;top:24px}.section-heading{padding-right:80px}.project-visual{height:88px}}
+
+/* Real 3D character artwork from Mint's CC0 character library */
+.coder-illustration{object-fit:contain;max-width:100%;height:315px;width:min(100%,370px);mix-blend-mode:multiply}
+.section-art-wrap{width:122px;height:112px;top:12px;right:max(20px,calc((100vw - 1140px)/2));}
+.section-art{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 9px rgba(23,27,32,.08));}
+.project-visual{height:142px;padding:5px 14px;background:#fff}
+.project-visual img{width:100%;height:100%;object-fit:contain;transition:transform .35s ease;filter:drop-shadow(0 7px 7px rgba(20,25,29,.08))}
+.project-card:hover .project-visual img{transform:translateY(-4px) scale(1.045)}
+@media(max-width:767.98px){.section-art-wrap{width:76px;height:72px;right:10px;top:20px}.coder-illustration{height:285px}.project-visual{height:116px}}
