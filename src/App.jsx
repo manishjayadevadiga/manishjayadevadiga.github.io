@@ -182,7 +182,7 @@ export default function App() {
               <span>{e.company.includes("Exposys") ? "EXPOSYS DATA LABS" : "MPi · MANIPAL"}</span>
             </div>
             <div className="role-body">
-              <time>{e.date.replace(" — ", " to ").toLowerCase().replace(/\\b(oct|aug|sep|now)\\b/g, m => m[0].toUpperCase() + m.slice(1))}</time>
+              <time>{e.date.replace(" — ", " to ").toLowerCase().replace(/\b(oct|aug|sep|now)\b/g, m => m[0].toUpperCase() + m.slice(1))}</time>
               <h3>{e.role}</h3><h4>{e.company}, {e.place}</h4>
               <ul>{e.points.map(p => <li key={p}>{p}</li>)}</ul>
               <div className="tags">{e.tags.map(t => <span key={t}>{t}</span>)}</div>
