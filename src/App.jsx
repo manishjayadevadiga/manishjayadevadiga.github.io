@@ -83,7 +83,7 @@ function CertCard({ cert, onOpen }) {
         <h3>{cert.title}</h3>
         <b>{cert.issuer}</b>
         <p>{cert.about}</p>
-        <small className="cert-issued">Issued: {cert.issued}</small>
+        {cert.issued && <small className="cert-issued">Issued: {cert.issued}</small>}
         {cert.credentialId && <small className="credential-id">Credential ID: <strong>{cert.credentialId}</strong></small>}
         {cert.link && <a href={cert.link} {...ext}>Verify certificate <ArrowUpRight size={15} /></a>}
       </div>
