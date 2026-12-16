@@ -179,7 +179,7 @@ export default function App() {
               {e.company.includes("Exposys")
                 ? <img src="https://www.exposysdata.com/Pranshu%20Gupta%20LOGO%20Exposys%20data%20labs%20Blue.png" alt="Exposys Data Labs logo" loading="lazy" />
                 : <img src={i === 0 ? "https://mpimanipal.com/_next/static/media/factory.9836e915.jpg" : "https://mpimanipal.com/_next/static/media/card-printing.73dfdb9a.jpg"} alt="Manipal Payment and Identity Solutions manufacturing facility" loading="lazy" />}
-              <span>{e.company.includes("Exposys") ? "EXPOSYS DATA LABS" : "MPi · MANIPAL"}</span>
+              {e.company.includes("Exposys") ? <span>EXPOSYS DATA LABS</span> : <div className="mpi-brand-lockup" aria-label="Manipal Payment and Identity Solutions"><strong>MPi</strong><span><b>Manipal</b><small>Payment and Identity Solutions</small></span></div>}
             </div>
             <div className="role-body">
               <time>{e.date.replace(" — ", " to ").toLowerCase().replace(/\b(oct|aug|sep|now)\b/g, m => m[0].toUpperCase() + m.slice(1))}</time>
@@ -217,16 +217,18 @@ export default function App() {
 
       <section className="section beyond"><div className="wrap beyond-grid">
         <div className="beyond-art"><CreativeArt /></div>
-        <div>
-          <h2>Beyond the code</h2>
-          <p>Long before my first developer role, I was learning to lead teams, work with people and express ideas creatively.</p>
-          <dl>
-            <div><dt>IEEE</dt><dd>Student Committee Member</dd></div>
-            <div><dt>Leadership</dt><dd>School and college pupil leader</dd></div>
-            <div><dt>Recognition</dt><dd>Student of the Year</dd></div>
-            <div><dt>Sport</dt><dd>Sports Champion</dd></div>
-            <div><dt>Art and design</dt><dd>Multiple inter- and intra-school drawing and painting wins</dd></div>
-          </dl>
+        <div className="beyond-copy">
+          <span className="beyond-kicker">A little more about me ·  beyond the IDE</span>
+          <h2>Curiosity isn’t limited to code.</h2>
+          <p>Leadership, sport and art have shaped how I collaborate, solve problems and see the world. They’re part of the developer I am today.</p>
+          <div className="beyond-highlights">
+            <article><b>IEEE</b><span>Student committee member</span></article>
+            <article><b>Leadership</b><span>School & college pupil leader</span></article>
+            <article><b>Recognition</b><span>Student of the Year</span></article>
+            <article><b>Sport</b><span>Sports champion</span></article>
+            <article className="wide"><b>Art & design</b><span>Multiple inter- and intra-school drawing and painting wins</span></article>
+          </div>
+          <a className="beyond-cta" href={emailUrl} {...ext}>Have a project in mind? <strong>Let’s talk <ArrowUpRight size={17} /></strong></a>
         </div>
       </div></section>
 
