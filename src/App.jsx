@@ -107,13 +107,13 @@ function CertCard({ cert, onOpen, index }) {
       <span className="hall-wire" />
       <span className="hall-lamp" />
       <span className="hall-frame">
-        <span className="hall-paper" style={{ "--brand-accent":brand.accent, "--brand-background":brand.background }}>
-          <span className="hall-paper-top"><b>{brand.label}</b><i /></span>
-          <strong>{cert.title}</strong>
-          <small>{cert.issuer}</small>
-          <span className="hall-recipient">MANISH JAYA DEVADIGA</span>
-          <span className="hall-seal">✦</span>
-        </span>
+        {cert.image ? <img className="hall-original-art" src={cert.image} alt={cert.title + " certificate"} loading="lazy" /> : (
+          <span className="hall-paper" style={{ "--brand-accent":brand.accent, "--brand-background":brand.background }}>
+            <span className="hall-paper-top"><b>{brand.label}</b><i /></span>
+            <strong>{cert.title}</strong><small>{cert.issuer}</small>
+            <span className="hall-recipient">MANISH JAYA DEVADIGA</span><span className="hall-seal">✦</span>
+          </span>
+        )}
       </span>
       <span className="hall-nameplate">
         <strong>{cert.title}</strong>
@@ -304,6 +304,7 @@ export default function App() {
           {open.issued && <div><small>ISSUED</small><b>{open.issued}</b></div>}
           {open.credentialId && <div className="credential-modal-id"><small>CREDENTIAL ID</small><b>{open.credentialId}</b></div>}
         </div>
+        {open.image && <img className="credential-original-full" src={open.image} alt={open.title + " original certificate"} />}
         <p>{open.about}</p>
         {open.link && <a className="btn btn-gold" href={open.link} {...ext}>Verify certificate <ArrowUpRight size={16} /></a>}
       </div>
