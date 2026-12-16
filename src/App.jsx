@@ -166,7 +166,10 @@ export default function App() {
     <main id="home">
       <section className="hero"><div className="wrap hero-grid">
         <div className="hero-copy">
-          <h1>Hi, I’m Manish. I build software that makes work simpler.</h1>
+          <h1 className="hero-title" aria-label="Hi, I’m Manish. I build software that makes work simpler.">
+            <span className="hero-title-intro"><span className="hero-word hero-word-hi">Hi,</span> <span className="hero-word hero-word-im">I’m</span> <span className="hero-word hero-word-name">Manish<span className="hero-title-period">.</span></span></span>
+            <span className="hero-title-rest"><span>I build software</span> <span>that makes work simpler.</span></span>
+          </h1>
           <p>Software developer at Manipal Payment and Identity Solutions. I work with C#, .NET and SQL Server to automate workflows and ship dependable applications.</p>
           <div className="actions">
             <a className="btn btn-gold" {...resume}><Download size={18} /> Download resume</a>
