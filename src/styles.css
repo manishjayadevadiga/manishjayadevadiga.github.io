@@ -293,3 +293,57 @@ img.frame-face{padding:0}
 .modal-cert .btn{justify-self:center}
 @media(max-width:1050px){.cert-wall{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.cert-wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.plaque{width:96%}.plaque b{font-size:12.5px}.plaque small{font-size:10.5px}.frame{padding:6px}}
+
+
+/* Two compact certificate collections */
+.credentials{background:#fff;color:var(--ink);padding-block:94px 104px}
+.credentials .heading{margin-bottom:48px}
+.credentials .heading p{color:var(--muted);max-width:65ch}
+.credential-group+.credential-group{margin-top:46px;padding-top:42px;border-top:1px solid #E7EAF0}
+.credential-group-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:20px}
+.credential-section-kicker{display:inline-flex;align-items:center;gap:8px;color:#28754B;font-size:11px;font-weight:800;letter-spacing:.13em}
+.credential-section-kicker i{width:8px;height:8px;border-radius:50%;background:#34A853}
+.credential-section-kicker.nontech{color:#A36A00}
+.credential-section-kicker.nontech i{background:#FBBC05}
+.credential-group-heading h3{font:700 clamp(25px,3vw,34px)/1.12 "Bricolage Grotesque",sans-serif;margin-top:8px}
+.credential-group-heading p{font-size:14px;color:var(--muted);margin-top:7px;max-width:62ch}
+.credential-count{flex:none;padding:8px 12px;border:1px solid #E3E7ED;border-radius:999px;color:#687385;background:#fff;font-size:12px;font-weight:700}
+.credentials-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.credential-card{width:100%;min-width:0;min-height:130px;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:start;gap:13px;padding:15px;text-align:left;color:var(--ink);background:#fff;border:1px solid #E4E8EE;border-radius:15px;cursor:pointer;box-shadow:0 3px 12px #14213d07;transition:border-color .2s,box-shadow .2s,transform .2s}
+.credential-card:hover,.credential-card:focus-visible{transform:translateY(-3px);border-color:var(--brand-accent,#4285F4);box-shadow:0 12px 25px #14213d12;outline:none}
+.credential-mark,.credential-modal-mark{width:52px;height:52px;display:grid;place-items:center;flex:none;border-radius:14px;background:var(--brand-background,#EEF1F5);color:var(--brand-accent,#5B6472)}
+.credential-mark b{font:800 13px "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+.credential-card-content{display:grid;gap:5px;min-width:0}
+.credential-card-topline{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.credential-card-topline small{font-size:9px;font-weight:800;letter-spacing:.11em;color:#667085}
+.credential-card-topline time{flex:none;font-size:10px;color:#7A8493}
+.credential-card-content>strong{font:700 15px/1.24 "Bricolage Grotesque",sans-serif;letter-spacing:-.015em}
+.credential-issuer{font-size:11.5px;line-height:1.35;color:var(--muted)}
+.credential-card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:3px;min-width:0}
+.credential-card-footer>small{font-size:9.5px;line-height:1.3;color:#858E9C;overflow-wrap:anywhere}
+.credential-open{display:inline-flex;align-items:center;gap:2px;white-space:nowrap;font-size:10px;font-weight:700;color:#2775C9}
+.linkedin-credentials{margin-top:28px}
+.credential-modal{background:#fff;color:var(--ink);text-align:left;padding:26px}
+.credential-modal-head{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center}
+.credential-modal-mark{width:56px;height:56px}
+.credential-modal-mark b{font:800 14px "Bricolage Grotesque",sans-serif;color:var(--brand-accent)}
+.credential-modal-head>div>small{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#788395}
+.credential-modal-head h3{font:700 23px/1.16 "Bricolage Grotesque",sans-serif;margin-top:5px}
+.credential-modal-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px;background:#F7F9FC;border:1px solid #E9EDF2;border-radius:12px}
+.credential-modal-facts>div{display:grid;gap:4px;min-width:0}
+.credential-modal-facts>div small{font-size:9px;letter-spacing:.11em;font-weight:800;color:#7A8493}
+.credential-modal-facts>div b{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.credential-modal-facts .credential-modal-id{grid-column:1/-1}
+.credential-modal>p{font-size:13px;line-height:1.6;color:var(--muted)}
+.credential-modal .btn{justify-self:start;display:inline-flex;align-items:center;gap:7px}
+@media(max-width:1040px){.credentials-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ .credentials{padding-block:68px 76px}
+ .credential-group-heading{align-items:flex-start}
+ .credential-count{font-size:11px;padding:7px 9px}
+ .credentials-grid{grid-template-columns:1fr}
+ .credential-card{min-height:116px}
+ .credential-modal-facts{grid-template-columns:1fr}
+ .credential-modal-facts .credential-modal-id{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){.credential-card{transition:none}}
