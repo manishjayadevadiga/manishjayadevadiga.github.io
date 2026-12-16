@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Code2, Cloud, Database, Layers, Menu, X, Sparkles, Send, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin, Mail, Code2, Cloud, Database, Layers, Menu, X, GraduationCap } from "lucide-react";
+import { certificates } from "./certificates.js";
+import { Guilloche, Developer, TasksArt, CloudArt, BusArt, CertArt, CreativeArt, MailIllustration } from "./art.jsx";
 
 const projects = [
  {title:"Team Task Tracker & Automated Reporting System",desc:"A desktop workflow tool for tracking team tasks and sending automated daily email reports.",tech:["C#",".NET Framework","Windows Forms","SQL Server","SMTP"],type:"dashboard",number:"01"},
@@ -24,25 +26,186 @@ const skills = [
  {icon:Code2,color:"blue",label:"05 / WORKFLOW",title:"Developer tools",text:"Visual Studio · VS Code · SSMS · Git · GitLab"},
  {icon:Layers,color:"red",label:"06 / SPECIALISED",title:"Document technology",text:"Quadient Inspire · iTextSharp · Syncfusion"}
 ];
-function ProgrammerArt(){return <svg className="programmer-art" viewBox="0 0 500 430" role="img" aria-label="Original vector illustration of a male software developer working at a desk"><defs><linearGradient id="shirt" x1="0" x2="1"><stop stopColor="#4285F4"/><stop offset="1" stopColor="#2463C9"/></linearGradient></defs><circle cx="260" cy="205" r="166" fill="#EAF1FF"/><circle cx="260" cy="205" r="132" fill="none" stroke="#B8CCF5" strokeDasharray="5 9"/><path d="M72 350h360" stroke="#C9D5E5" strokeWidth="3" strokeLinecap="round"/><rect x="94" y="209" width="215" height="139" rx="13" fill="#202832"/><rect x="106" y="221" width="191" height="112" rx="6" fill="#F8FAFF"/><rect x="119" y="235" width="72" height="7" rx="3.5" fill="#4285F4"/><rect x="119" y="251" width="122" height="5" rx="2.5" fill="#D8E2F1"/><rect x="119" y="264" width="95" height="5" rx="2.5" fill="#D8E2F1"/><rect x="119" y="284" width="49" height="7" rx="3.5" fill="#EA4335"/><rect x="176" y="284" width="85" height="7" rx="3.5" fill="#34A853"/><path d="M177 349h51l15 17h-80z" fill="#9AA8B8"/><path d="M259 351h119" stroke="#202832" strokeWidth="7" strokeLinecap="round"/><path d="M302 176c0-31 22-55 52-55 31 0 52 24 52 55v42h-104z" fill="#252D38"/><path d="M315 180c0-25 16-43 39-43 22 0 38 18 38 43v24c0 26-17 44-38 44-22 0-39-18-39-44z" fill="#B97854"/><path d="M312 177c3-34 22-57 54-57 26 0 44 18 46 48-16-3-29-13-38-25-13 16-35 26-62 28z" fill="#202832"/><path d="M338 199h7m22 0h7" stroke="#39251D" strokeWidth="4" strokeLinecap="round"/><path d="M349 218q9 7 18 0" stroke="#8E4E3A" strokeWidth="3" fill="none" strokeLinecap="round"/><path d="M304 266c9-19 27-29 49-29 25 0 44 10 55 29l18 80H285z" fill="url(#shirt)"/><path d="M313 263l-45 28-28-11" stroke="#B97854" strokeWidth="17" strokeLinecap="round" strokeLinejoin="round"/><path d="M388 263l25 29-27 27" stroke="#B97854" strokeWidth="17" strokeLinecap="round" strokeLinejoin="round"/><path d="M240 278l-13-5" stroke="#B97854" strokeWidth="12" strokeLinecap="round"/><rect x="375" y="64" width="76" height="54" rx="10" fill="#fff" stroke="#D7E2F2"/><path d="M389 81h46m-46 10h30m-30 10h38" stroke="#4285F4" strokeWidth="4" strokeLinecap="round"/><circle cx="83" cy="145" r="18" fill="#FBBC05"/><path d="M420 178l7 14 15 7-15 7-7 15-7-15-15-7 15-7z" fill="#EA4335"/><circle cx="121" cy="82" r="6" fill="#34A853"/><path d="M66 376q20-20 40 0m-20-20v20" stroke="#34A853" strokeWidth="4" fill="none" strokeLinecap="round"/></svg>}
-function MailArt(){return <div className="mail-art" aria-hidden="true"><div className="mail-orbit orbit-a"/><div className="mail-orbit orbit-b"/><div className="mail-spark spark-one">✳</div><div className="mail-spark spark-two">+</div><div className="mail-card"><div className="mail-card-top"><i/><i/><i/></div><div className="mail-paper"><span/><span/><span/></div><div className="envelope"><div className="envelope-flap"/><div className="envelope-front"><Mail size={34}/></div></div><div className="mail-plane"><Send size={23}/></div></div><div className="mail-note">LET'S CONNECT <ArrowUpRight size={13}/></div></div>}
-function ProjectArt({type}){return <div className={"project-art "+type}>{type==="dashboard"?<><div className="mock-window"><div className="mock-dots"><i/><i/><i/></div><div className="mock-title"/><div className="mock-row"/><div className="mock-row short"/><div className="mock-stats"><i/><i/><i/></div></div><span className="art-chip">TASKS · REPORTS</span></>:type==="cloud"?<><div className="cloud-shape"><Cloud size={54}/></div><div className="server server-one"/><div className="server server-two"/><span className="cloud-node">AWS</span></>:<><div className="bus-shape"><div/><div/><i/><i/></div><div className="map-pin"><span/></div><div className="route-line"/></>}</div>}
-function Loader(){return <div className="loader-screen"><div className="loader-brand">MANISH<span>.</span></div><div className="loader-track"><i/></div><small>PUTTING THINGS TOGETHER</small></div>}
-export default function App(){
- const [loading,setLoading]=useState(true),[menuOpen,setMenuOpen]=useState(false),[activeTimeline,setActiveTimeline]=useState(0);
- useEffect(()=>{const t=setTimeout(()=>setLoading(false),1250);return()=>clearTimeout(t)},[]);
- useEffect(()=>{const onScroll=()=>{const max=document.documentElement.scrollHeight-innerHeight;const el=document.querySelector(".scroll-progress");if(el)el.style.width=(max?scrollY/max*100:0)+"%"};window.addEventListener("scroll",onScroll,{passive:true});return()=>window.removeEventListener("scroll",onScroll)},[]);
- const emailUrl="https://mail.google.com/mail/?view=cm&fs=1&to=manishjayadevadiga%40gmail.com";
- const closeMenu=()=>setMenuOpen(false);
- return <>{loading&&<Loader/>}<div className="scroll-progress"/><header className="header"><nav className="wrap nav"><a className="brand" href="#home">MANISH JAYA DEVADIGA<span>.</span></a><button className="menu-toggle" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button><div className={"nav-links "+(menuOpen?"open":"")}><a onClick={closeMenu} href="#story">Story</a><a onClick={closeMenu} href="#work">Work</a><a onClick={closeMenu} href="#journey">Journey</a><a onClick={closeMenu} href="#toolkit">Toolkit</a><a onClick={closeMenu} className="nav-cta" href="#contact">Let's talk <ArrowUpRight size={14}/></a></div></nav></header>
- <main id="home"><section className="hero wrap"><div className="hero-shell"><div className="hero-top"><span><i/> SOFTWARE DEVELOPER · UDUPI, INDIA</span><span>PORTFOLIO / 2026</span></div><div className="hero-grid"><div className="hero-copy"><p className="hello">Hey, I'm</p><h1>Manish<br/><em>Jaya Devadiga</em><b>.</b></h1><p className="hero-desc">I build dependable software, simplify everyday workflows and enjoy turning curious ideas into working products.</p><div className="hero-actions"><a className="button button-dark" href={emailUrl} target="_blank" rel="noreferrer">Let's make something <ArrowUpRight size={16}/></a><a className="text-link" href="#work">Explore selected work <ArrowDown size={14}/></a></div><div className="socials"><a href="https://www.linkedin.com/in/manishjayadevadiga" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={15}/></a><a href="https://github.com/manishjayadevadiga" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={15}/></a><span>2+ YEARS BUILDING SOFTWARE</span></div></div><div className="hero-visual"><div className="hero-blob"/><ProgrammerArt/><div className="float-tag code-tag"><Code2 size={15}/> BUILD WITH PURPOSE</div><div className="float-tag stack-tag"><i/> C# · .NET · SQL</div></div></div><div className="hero-bottom"><span>SOFTWARE THAT MAKES SENSE.</span><div className="google-rule"><i/><i/><i/><i/></div><span>SCROLL TO EXPLORE ↓</span></div></div><div className="hero-foot"><span>01 — PERSONAL PORTFOLIO</span><span>ENGINEERING / DEVELOPMENT / CURIOSITY</span><span>INDIA</span></div></section>
- <section className="section wrap" id="story"><SectionLabel n="01" name="THE STORY" note="A LITTLE CONTEXT"/><div className="story-grid"><div><span className="quote-mark">“</span><h2>Stay curious.<br/><em>Keep building.</em></h2><span className="signature">— MANISH</span></div><div className="story-copy"><p className="lead">I'm a software developer who enjoys making complex work feel simple and useful.</p><p>My experience is rooted in the .NET ecosystem, enterprise applications and database-driven workflows. I work across the development cycle — understanding requirements, shaping solutions, writing code, debugging and delivering reliable features.</p><p>I'm especially interested in thoughtful engineering: software that solves a real problem, is easy to maintain and makes the people using it a little more productive.</p><a className="under-link" href="https://www.linkedin.com/in/manishjayadevadiga" target="_blank" rel="noreferrer">More about my professional journey <ArrowUpRight size={14}/></a></div></div><div className="facts"><div><b>01</b><span>Practical problem solving</span></div><div><b>02</b><span>Thoughtful engineering</span></div><div><b>03</b><span>Always learning</span></div></div><div className="collab-card"><div><small>GOOD WORK IS A TEAM SPORT</small><h3>Focused when building.<br/><em>Collaborative by nature.</em></h3><p>I enjoy sharing ideas, learning from teammates and turning a group of small contributions into a dependable product.</p></div><div className="collab-visual"><div className="collab-person person-one"/><div className="collab-person person-two"/><div className="collab-board"><i/><i/><i/><i/></div><span>IDEAS → IMPACT</span></div></div></section>
- <section className="section work-section" id="work"><div className="wrap"><SectionLabel n="02" name="SELECTED WORK" note="A FEW THINGS I'VE BUILT"/><div className="section-heading"><h2>Ideas, meet<br/><em>implementation.</em></h2><p>Projects across automation, cloud infrastructure and connected applications. Each one taught me something worth carrying forward.</p></div><div className="projects">{projects.map(p=><article className="project-card" key={p.number}><span className="project-no">PROJECT / {p.number}</span><div className="project-content"><h3>{p.title}</h3><p>{p.desc}</p><div className="tags">{p.tech.map(t=><span key={t}>{t}</span>)}</div></div><ProjectArt type={p.type}/></article>)}</div></div></section>
- <section className="section wrap" id="journey"><SectionLabel n="03" name="THE JOURNEY" note="LEARNING · WORKING · GROWING"/><div className="section-heading"><h2>One step at a time.<br/><em>Always forward.</em></h2><p>From the classroom to real-world software, every chapter added a new perspective.</p></div><div className="journey-grid"><div><div className="subhead">EXPERIENCE <span/></div><div className="timeline">{experience.map((item,i)=><article className={"timeline-item "+(activeTimeline===i?"selected":"")} key={item.role} onMouseEnter={()=>setActiveTimeline(i)}><div className="timeline-dot">{i===0?"↗":i===1?"⌘":"✳"}</div><div className="timeline-date">{item.date} {item.current&&<b>CURRENT</b>}</div><h3>{item.role}</h3><h4>{item.company} <span>· {item.place}</span></h4><ul>{item.points.map(point=><li key={point}>{point}</li>)}</ul><div className="tags">{item.tags.map(tag=><span key={tag}>{tag}</span>)}</div></article>)}</div></div><div><div className="subhead">EDUCATION <span/></div><div className="education-list">{education.map((item,i)=><article className="education-card" key={item.name}><div className="edu-date">{item.date}</div><div><small>{item.level}</small><h3>{item.name}</h3><p>{item.school}</p></div><strong>{item.score}<small>{item.unit}</small></strong></article>)}</div><div className="cert-mini"><CheckCircle2/><div><b>AWS Cloud Practitioner</b><small>EduBridge</small></div><CheckCircle2/><div><b>AWS re/Start Graduate</b><small>Amazon Web Services</small></div></div></div></div></section>
- <section className="section certificates"><div className="wrap"><SectionLabel n="04" name="CERTIFICATES" note="LEARNING WITH PROOF"/><div className="section-heading"><h2>Learning that<br/><em>keeps moving.</em></h2><p>Credentials earned through structured learning and hands-on cloud training.</p></div><div className="cert-grid"><article><span className="cert-icon">aws</span><small>CLOUD FUNDAMENTALS</small><h3>AWS Cloud Practitioner</h3><p>EduBridge</p><span className="cert-foot">CLOUD CONCEPTS · AWS SERVICES</span></article><article className="cert-dark"><span className="cert-icon">↗</span><small>CAREER DEVELOPMENT</small><h3>AWS re/Start Graduate</h3><p>Amazon Web Services</p><span className="cert-foot">CLOUD SKILLS · CAREER READINESS</span></article></div></div></section>
- <section className="section wrap" id="toolkit"><SectionLabel n="05" name="THE TOOLKIT" note="TECH I WORK WITH"/><div className="section-heading"><h2>Comfortable with the tools.<br/><em>Curious about the next.</em></h2><p>A practical toolkit shaped by enterprise development, project work and continuous learning.</p></div><div className="skill-grid">{skills.map(s=><article key={s.title}><span className={"skill-icon "+s.color}><s.icon size={21}/></span><div><small>{s.label}</small><h3>{s.title}</h3><p>{s.text}</p></div></article>)}</div></section>
- <section className="beyond"><div className="wrap beyond-grid"><div className="beyond-art"><div className="art-paper"><span>CREATIVITY</span><div className="art-shapes"><i/><i/><i/></div><div className="art-pencil"/></div></div><div><SectionLabel n="06" name="BEYOND THE CODE" note="THE OTHER SIDE OF ME"/><h2>Leadership.<br/>Creativity.<br/><em>Team spirit.</em></h2><p>Long before my first developer role, I was learning to lead teams, work with people and express ideas creatively.</p><div className="recognition"><div><b>IEEE</b><span>Student Committee Member</span></div><div><b>LEADERSHIP</b><span>School & College Pupil Leader</span></div><div><b>RECOGNITION</b><span>Student of the Year</span></div><div><b>SPORT</b><span>Sports Champion</span></div><div><b>ART & DESIGN</b><span>Multiple inter- and intra-school drawing and painting wins</span></div></div></div></div></section>
- <section className="contact-section wrap" id="contact"><div className="contact-card"><div className="contact-copy"><SectionLabel n="07" name="SAY HELLO" note="GOOD CONVERSATIONS START HERE"/><h2>Have an idea?<br/><em>Let's talk.</em></h2><p>I'm happy to connect about software, interesting opportunities or ideas worth building.</p><a className="button button-dark email-button" href={emailUrl} target="_blank" rel="noreferrer">Write me an email <ArrowUpRight size={16}/></a><span className="email-hint">Opens a new message addressed to me ↗</span></div><MailArt/></div><div className="contact-details"><div><small>EMAIL</small><a href="mailto:manishjayadevadiga@gmail.com">manishjayadevadiga@gmail.com</a></div><div><small>LINKEDIN</small><a href="https://www.linkedin.com/in/manishjayadevadiga" target="_blank" rel="noreferrer">linkedin.com/in/manishjayadevadiga ↗</a></div><div><small>GITHUB</small><a href="https://github.com/manishjayadevadiga" target="_blank" rel="noreferrer">github.com/manishjayadevadiga ↗</a></div><div><small>BASED IN</small><span>Udupi, Karnataka, India</span></div></div></section>
- </main><footer className="footer"><div className="wrap"><a className="brand" href="#home">MANISH JAYA DEVADIGA<span>.</span></a><span>Designed with curiosity. Built with care.</span><span>© {new Date().getFullYear()} Manish Jaya Devadiga</span></div></footer></>;
+
+const art = { dashboard: TasksArt, cloud: CloudArt, bus: BusArt };
+const email = "manishjayadevadiga@gmail.com";
+const emailUrl = "https://mail.google.com/mail/?view=cm&fs=1&to=manishjayadevadiga%40gmail.com";
+const linkedin = "https://www.linkedin.com/in/manishjayadevadiga";
+const github = "https://github.com/manishjayadevadiga";
+const ext = { target: "_blank", rel: "noreferrer" };
+
+function IdCard() {
+  const move = e => {
+    if (e.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--rx", ((0.5 - (e.clientY - r.top) / r.height) * 12).toFixed(2) + "deg");
+    e.currentTarget.style.setProperty("--ry", (((e.clientX - r.left) / r.width - 0.5) * 16).toFixed(2) + "deg");
+  };
+  const leave = e => { e.currentTarget.style.setProperty("--rx", "0deg"); e.currentTarget.style.setProperty("--ry", "0deg"); };
+  return (
+    <div className="id-stage" onPointerMove={move} onPointerLeave={leave}>
+      <Guilloche className="rosette" />
+      <div className="lanyard" />
+      <div className="id-card">
+        <div className="id-slot" />
+        <div className="id-photo"><Developer /></div>
+        <h2>Manish Jaya Devadiga</h2>
+        <p>Junior Software Developer</p>
+        <div className="id-row">
+          <span className="chip" aria-hidden="true"><i /><i /><i /></span>
+          <span className="id-stack">C#, .NET, SQL Server, AWS</span>
+        </div>
+      </div>
+    </div>
+  );
 }
-function SectionLabel({n,name,note}){return <div className="section-label"><span>{n} / {name}</span><span>{note}</span></div>}
+
+function CertCard({ cert, onOpen }) {
+  return (
+    <article className="cert">
+      {cert.image
+        ? <button className="cert-img" onClick={() => onOpen(cert)} aria-label={"View certificate: " + cert.title}><img src={cert.image} alt={cert.title + " certificate"} loading="lazy" /></button>
+        : <div className="cert-img"><CertArt kind={cert.art} /></div>}
+      <div className="cert-body">
+        <h3>{cert.title}</h3>
+        <b>{cert.issuer}</b>
+        <p>{cert.about}</p>
+        {cert.link && <a href={cert.link} {...ext}>Verify certificate <ArrowUpRight size={15} /></a>}
+      </div>
+    </article>
+  );
+}
+
+function Heading({ title, children }) {
+  return <div className="heading"><h2>{title}</h2><p>{children}</p></div>;
+}
+
+export default function App() {
+  const [menu, setMenu] = useState(false);
+  const [open, setOpen] = useState(null);
+  useEffect(() => {
+    if (!open) return;
+    const k = e => e.key === "Escape" && setOpen(null);
+    addEventListener("keydown", k);
+    return () => removeEventListener("keydown", k);
+  }, [open]);
+  const links = [["story", "About"], ["work", "Projects"], ["journey", "Experience"], ["certificates", "Certificates"], ["toolkit", "Skills"]];
+  return <>
+    <header className="header"><nav className="wrap nav">
+      <a className="brand" href="#home">Manish J. Devadiga</a>
+      <button className="menu-toggle" onClick={() => setMenu(!menu)} aria-label="Toggle navigation" aria-expanded={menu}>{menu ? <X /> : <Menu />}</button>
+      <div className={"nav-links" + (menu ? " open" : "")}>
+        {links.map(([id, t]) => <a key={id} href={"#" + id} onClick={() => setMenu(false)}>{t}</a>)}
+        <a className="btn btn-blue" href="#contact" onClick={() => setMenu(false)}>Contact me</a>
+      </div>
+    </nav></header>
+    <main id="home">
+      <section className="hero"><div className="wrap hero-grid">
+        <div className="hero-copy">
+          <h1>Hi, I’m Manish. I build software that makes work simpler.</h1>
+          <p>Software developer at Manipal Payment and Identity Solutions. I work with C#, .NET and SQL Server to automate workflows and ship dependable applications.</p>
+          <div className="actions">
+            <a className="btn btn-gold" href="#work">See my projects</a>
+            <a className="btn btn-line" href={emailUrl} {...ext}><Mail size={17} /> Email me</a>
+          </div>
+          <div className="socials">
+            <a href={linkedin} {...ext} aria-label="LinkedIn"><Linkedin size={20} /></a>
+            <a href={github} {...ext} aria-label="GitHub"><Github size={20} /></a>
+          </div>
+        </div>
+        <IdCard />
+      </div></section>
+
+      <section className="section wrap" id="story">
+        <div className="about">
+          <div><h2>Stay curious. Keep building.</h2></div>
+          <div>
+            <p className="lead">I’m a software developer who enjoys making complex work feel simple and useful.</p>
+            <p>My experience is rooted in the .NET ecosystem, enterprise applications and database-driven workflows. I work across the development cycle: understanding requirements, shaping solutions, writing code, debugging and delivering reliable features.</p>
+            <p>I’m especially interested in thoughtful engineering: software that solves a real problem, is easy to maintain and makes the people using it a little more productive.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section tint" id="work"><div className="wrap">
+        <Heading title="Things I’ve built">Projects across automation, cloud infrastructure and connected applications.</Heading>
+        <div className="projects">{projects.map(p => { const A = art[p.type]; return (
+          <article className="project" key={p.title}>
+            <div className="project-art"><A /></div>
+            <div className="project-body">
+              <h3>{p.title}</h3><p>{p.desc}</p>
+              <div className="tags">{p.tech.map(t => <span key={t}>{t}</span>)}</div>
+            </div>
+          </article>); })}</div>
+      </div></section>
+
+      <section className="section wrap" id="journey">
+        <Heading title="Experience and education">From the classroom to production software.</Heading>
+        <div className="journey">
+          <div className="timeline">{experience.map(e => (
+            <article key={e.role} className={e.current ? "current" : ""}>
+              <time>{e.date.replace(" — ", " to ").toLowerCase().replace(/\b(oct|aug|sep|now)\b/g, m => m[0].toUpperCase() + m.slice(1))}</time>
+              <h3>{e.role}</h3>
+              <h4>{e.company}, {e.place}</h4>
+              <ul>{e.points.map(p => <li key={p}>{p}</li>)}</ul>
+              <div className="tags">{e.tags.map(t => <span key={t}>{t}</span>)}</div>
+            </article>))}</div>
+          <div className="education">{education.map(e => (
+            <article key={e.name}>
+              <GraduationCap size={26} />
+              <div><h3>{e.name}</h3><p>{e.school}</p><small>{e.date.replace(" — ", " to ")}</small></div>
+              <strong>{e.score}<small>{e.unit}</small></strong>
+            </article>))}</div>
+        </div>
+      </section>
+
+      <section className="section tint" id="certificates"><div className="wrap">
+        <Heading title="Certificates">Credentials earned through structured learning and hands-on cloud training.</Heading>
+        <div className="certs">{certificates.map(c => <CertCard key={c.title} cert={c} onOpen={setOpen} />)}</div>
+      </div></section>
+
+      <section className="section wrap" id="toolkit">
+        <Heading title="Skills and tools">What I use at work and in my own projects.</Heading>
+        <div className="skills">{skills.map(s => (
+          <article key={s.title}>
+            <span className={"skill-icon " + s.color}><s.icon size={22} /></span>
+            <div><h3>{s.title}</h3><p>{s.text.replaceAll(" · ", ", ")}</p></div>
+          </article>))}</div>
+      </section>
+
+      <section className="section beyond"><div className="wrap beyond-grid">
+        <div className="beyond-art"><CreativeArt /></div>
+        <div>
+          <h2>Beyond the code</h2>
+          <p>Long before my first developer role, I was learning to lead teams, work with people and express ideas creatively.</p>
+          <dl>
+            <div><dt>IEEE</dt><dd>Student Committee Member</dd></div>
+            <div><dt>Leadership</dt><dd>School and college pupil leader</dd></div>
+            <div><dt>Recognition</dt><dd>Student of the Year</dd></div>
+            <div><dt>Sport</dt><dd>Sports Champion</dd></div>
+            <div><dt>Art and design</dt><dd>Multiple inter- and intra-school drawing and painting wins</dd></div>
+          </dl>
+        </div>
+      </div></section>
+
+      <section className="section wrap" id="contact"><div className="contact">
+        <div>
+          <h2>Have an idea? Let’s talk.</h2>
+          <p>I’m happy to connect about software, interesting opportunities or ideas worth building. I’m based in Udupi, Karnataka.</p>
+          <a className="btn btn-gold" href={emailUrl} {...ext}><Mail size={17} /> Write me an email</a>
+          <ul>
+            <li><a href={"mailto:" + email}>{email}</a></li>
+            <li><a href={linkedin} {...ext}>linkedin.com/in/manishjayadevadiga</a></li>
+            <li><a href={github} {...ext}>github.com/manishjayadevadiga</a></li>
+          </ul>
+        </div>
+        <div className="contact-art"><MailIllustration /></div>
+      </div></section>
+    </main>
+    <footer className="footer wrap"><span>Designed with curiosity. Built with care.</span><span>© {new Date().getFullYear()} Manish Jaya Devadiga</span></footer>
+    {open && <div className="modal" role="dialog" aria-modal="true" aria-label={open.title} onClick={() => setOpen(null)}>
+      <button aria-label="Close" autoFocus><X /></button>
+      <img src={open.image} alt={open.title + " certificate"} onClick={e => e.stopPropagation()} />
+    </div>}
+  </>;
+}
