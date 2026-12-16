@@ -18,3 +18,52 @@ const progress=$("scrollProgress");
 function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight;if(progress)progress.style.width=(max?scrollY/max*100:0)+"%"}
 addEventListener("scroll",updateProgress,{passive:true});updateProgress();$("year").textContent=new Date().getFullYear();renderProjects();
 if("IntersectionObserver"in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.08});document.querySelectorAll(".section-label,.story-quote,.story-copy,.story-facts,.section-intro,.project-card,.timeline-item,.education-item,.certification,.toolkit-grid article,.beyond-visual,.beyond-copy,.contact-panel").forEach((element,index)=>{element.classList.add("reveal");element.style.transitionDelay=(index%3)*60+"ms";observer.observe(element)})}else document.querySelectorAll(".reveal").forEach(element=>element.classList.add("visible"));
+
+
+/* Intro loader: brief branded entry, then reveal the portfolio. */
+(function(){
+ const loader=document.getElementById("pageLoader");
+ if(!loader)return;
+ const finish=()=>{loader.classList.add("is-done");document.body.classList.add("page-ready");};
+ if(document.readyState==="complete")setTimeout(finish,450);
+ else window.addEventListener("load",()=>setTimeout(finish,450),{once:true});
+ setTimeout(finish,2600);
+})();
+
+/* Cursor-following timeline marker for work and education. */
+(function(){
+ const tracks=document.querySelectorAll(".experience-timeline,.education-timeline");
+ tracks.forEach(track=>{
+  const marker=track.querySelector(".timeline-cursor");
+  if(!marker)return;
+  const move=e=>{
+   const rect=track.getBoundingClientRect();
+   const y=Math.max(12,Math.min(rect.height-12,e.clientY-rect.top));
+   marker.style.transform="translateY("+y+"px)";
+   marker.classList.add("is-following");
+  };
+  const reset=()=>marker.classList.remove("is-following");
+  track.addEventListener("pointermove",move,{passive:true});
+  track.addEventListener("pointerleave",reset);
+  track.addEventListener("focusin",e=>{
+   const item=e.target.closest(".timeline-item,.education-item");
+   if(!item)return;
+   const y=item.offsetTop+Math.min(item.offsetHeight/2,38);
+   marker.style.transform="translateY("+y+"px)";
+   marker.classList.add("is-following");
+  });
+  track.addEventListener("focusout",reset);
+ });
+})();
+
+/* Scroll-triggered timeline and illustration choreography. */
+(function(){
+ const targets=document.querySelectorAll(".timeline-item,.education-item,.certificate-card,.work-visual-strip img,.collaboration-art img");
+ if(!("IntersectionObserver"in window)){targets.forEach(el=>el.classList.add("motion-in"));return;}
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add("motion-in");observer.unobserve(entry.target);}
+  });
+ },{threshold:.14});
+ targets.forEach((el,i)=>{el.style.setProperty("--motion-delay",(i%4)*100+"ms");observer.observe(el);});
+})();
