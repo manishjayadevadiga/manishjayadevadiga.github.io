@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { ArrowUpRight, Download, Github, Linkedin, Mail, Code2, Cloud, Database, Layers, Menu, X, GraduationCap } from "lucide-react";
+import GitActivity from "./GitActivity.jsx";
 import { certificates } from "./certificates.js";
 import { Guilloche, Developer, TasksArt, CloudArt, BusArt, CertArt, CreativeArt, MailIllustration, RoleArt } from "./art.jsx";
 
@@ -214,6 +215,8 @@ export default function App() {
             <div><h3>{s.title}</h3><p>{s.text.replaceAll(" · ", ", ")}</p></div>
           </article>))}</div>
       </section>
+
+      <GitActivity />
 
       <section className="section beyond"><div className="wrap beyond-grid">
         <div className="beyond-art"><CreativeArt /></div>

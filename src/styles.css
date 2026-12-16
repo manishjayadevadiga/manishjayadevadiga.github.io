@@ -241,3 +241,22 @@ svg .a-bar{transform-origin:bottom;animation:bar 3.2s ease-in-out infinite}
 @media(max-width:1050px){.certs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:800px){.certs{grid-template-columns:1fr}.beyond-grid{grid-template-columns:1fr;gap:34px}.beyond-art{max-width:340px;margin-inline:auto;width:100%}.beyond{padding-block:72px}.mpi-brand-lockup{top:10px;left:10px}}
 @media(prefers-reduced-motion:reduce){.cert,.beyond-highlights article,.beyond-cta{transition:none}}
+#activity{padding-top:0}
+#toolkit+#activity{margin-top:-20px}
+.git-card{background:#fff;border-radius:24px;padding:28px}
+.git-total{color:var(--muted);margin-bottom:18px}
+.git-total b{font:700 38px "Bricolage Grotesque",sans-serif;color:var(--ink);margin-right:6px}
+.git-scroll{overflow-x:auto;padding-bottom:6px}
+.git-grid{width:100%;min-width:720px;height:auto}
+.git-grid text{font-size:11px;fill:var(--muted)}
+.git-grid rect{opacity:0;transform-box:fill-box;transform-origin:center}
+.git-grid.on rect{animation:cell .45s ease both}
+.git-grid rect:hover{stroke:var(--gold);stroke-width:2}
+@keyframes cell{from{opacity:0;scale:.2}to{opacity:1;scale:1}}
+.l0{fill:#EBF0FA;background:#EBF0FA}.l1{fill:#B7CBF3;background:#B7CBF3}.l2{fill:#7FA0E6;background:#7FA0E6}.l3{fill:#2B59C3;background:#2B59C3}.l4{fill:#14213D;background:#14213D}
+.git-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--muted)}
+.git-legend{display:flex;align-items:center;gap:5px}
+.git-legend i{width:13px;height:13px;border-radius:4px}
+.git-link{margin-top:20px}
+.git-note{color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.git-grid rect{opacity:1}}
