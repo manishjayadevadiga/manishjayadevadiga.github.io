@@ -56,3 +56,9 @@
 @keyframes illustration-drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @media(max-width:700px){.cover-visual img{height:280px;width:100%;padding:12px}.cover-visual:before{width:245px;height:220px;right:calc(50% - 122px);top:20px}.cover-visual:after{width:190px;height:170px;right:calc(50% - 95px);top:45px}.collaboration-band{grid-template-columns:1fr;gap:0;padding:22px 18px 0}.collaboration-band img{height:190px}.certificate-grid{grid-template-columns:1fr}.certificate-card{min-height:205px}.certificate-note{flex-direction:column;gap:8px}.beyond-visual img{height:260px;padding:12px}}
 @media(prefers-reduced-motion:reduce){.cover-visual img,.beyond-visual img{animation:none}}
+
+.collaboration-art{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:4px;min-width:0}
+.collaboration-art img{width:100%;height:215px;object-fit:contain;object-position:center bottom;transition:transform .6s ease}
+.collaboration-band:hover .collaboration-art img:first-child{transform:translateY(-5px) scale(1.02)}
+.collaboration-band:hover .collaboration-art img:last-child{transform:translateY(-3px) scale(1.025)}
+@media(max-width:700px){.collaboration-art img{height:170px}}
