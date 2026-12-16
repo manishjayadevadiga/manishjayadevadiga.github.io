@@ -74,38 +74,36 @@ function IdCard() {
   );
 }
 
-const issuerStyle = {
-  "EduBridge": ["gold", "#E9B949", true], "Amazon Web Services": ["gold", "#E9B949", true],
-  "GUVI Geek Networks, IITM Research Park": ["silver", "#0B8A4B"], "Great Learning": ["bronze", "#1D5FBF"],
-  "Alison": ["silver", "#C0443C"], "Coursera": ["gold", "#0A62C9"], "BitDegree": ["silver", "#6A4FC3"], "Google": ["bronze", "#2B59C3"],
+const issuerBadges = {
+  "EduBridge": { label:"EB", accent:"#B98000", background:"#FFF4CF" },
+  "Amazon Web Services": { label:"aws", accent:"#D97706", background:"#FFF0D5" },
+  "GUVI Geek Networks, IITM Research Park": { label:"GUVI", accent:"#16834A", background:"#E4F4E9" },
+  "Great Learning": { label:"GL", accent:"#2767C7", background:"#E8F0FE" },
+  "Alison": { label:"A", accent:"#B64A45", background:"#FCE9E7" },
+  "Coursera": { label:"Co", accent:"#1769AA", background:"#E4F2FB" },
+  "BitDegree": { label:"BD", accent:"#7054B7", background:"#F0EBFC" },
+  "Google": { label:"G", accent:"#4285F4", background:"#EAF1FE" }
 };
-
-function Framed({ cert }) {
-  const [frame, color, dark] = issuerStyle[cert.issuer] || ["gold", "#2B59C3"];
-  return (
-    <span className={"frame " + frame}>
-      {cert.image
-        ? <img className="frame-face" src={cert.image} alt={cert.title + " certificate"} loading="lazy" />
-        : <span className={"frame-face" + (dark ? " dark" : "")} style={{ "--c": color }}>
-            <span className="face-line">
-              <b>{cert.issuer.split(" Geek")[0]}</b>
-              <strong>{cert.title}</strong>
-              <em>Manish Jaya Devadiga</em>
-              <i className="seal" />
-            </span>
-          </span>}
-    </span>
-  );
-}
+const issuerBadgeFor = issuer => issuerBadges[issuer] || { label:"CERT", accent:"#5B6472", background:"#EEF1F5" };
 
 function CertCard({ cert, onOpen }) {
+  const brand = issuerBadgeFor(cert.issuer);
   return (
-    <button className="cert-hang" onClick={() => onOpen(cert)} aria-label={"View " + cert.title}>
-      <span className="lamp" /><span className="wires" />
-      <Framed cert={cert} />
-      <span className="plaque">
-        <b>{cert.title}</b>
-        <small>{cert.issuer.split(" Geek")[0]}{cert.issued && ", " + cert.issued}</small>
+    <button type="button" className={"credential-card " + cert.category} onClick={() => onOpen(cert)} aria-label={"View details for " + cert.title}>
+      <span className="credential-mark" style={{ "--brand-accent":brand.accent, "--brand-background":brand.background }}>
+        <b>{brand.label}</b>
+      </span>
+      <span className="credential-card-content">
+        <span className="credential-card-topline">
+          <small>{cert.category === "technical" ? "TECHNICAL" : "NON-TECHNICAL"}</small>
+          {cert.issued && <time>{cert.issued}</time>}
+        </span>
+        <strong>{cert.title}</strong>
+        <span className="credential-issuer">{cert.issuer}</span>
+        <span className="credential-card-footer">
+          {cert.credentialId ? <small>ID: {cert.credentialId}</small> : <small>Course credential</small>}
+          {cert.link && <span className="credential-open">Verify <ArrowUpRight size={13} /></span>}
+        </span>
       </span>
     </button>
   );
@@ -220,10 +218,31 @@ export default function App() {
           </article>))}</div>
       </div></section>
 
-      <section className="section cert-room" id="certificates"><div className="wrap">
-        <Heading title="Certificates">Credentials earned through structured learning and hands-on cloud training.</Heading>
-        <div className="cert-wall">{certificates.map(c => <CertCard key={c.title} cert={c} onOpen={setOpen} />)}</div>
-        <a className="linkedin-credentials" href={linkedin} {...ext}><Linkedin size={17} /> See credentials on LinkedIn <ArrowUpRight size={15} /></a>
+      <section className="section credentials" id="certificates"><div className="wrap">
+        <Heading title="Certificates & learning">A record of the skills I’ve developed through technical learning, professional courses and independent study.</Heading>
+        <div className="credential-group">
+          <div className="credential-group-heading">
+            <div>
+              <span className="credential-section-kicker"><i /> 01 / TECHNICAL</span>
+              <h3>Technical Certificates</h3>
+              <p>Software development, programming, cloud, networking and connected systems.</p>
+            </div>
+            <span className="credential-count">{certificates.filter(c => c.category === "technical").length} credentials</span>
+          </div>
+          <div className="credentials-grid">{certificates.filter(c => c.category === "technical").map(c => <CertCard key={c.title} cert={c} onOpen={setOpen} />)}</div>
+        </div>
+        <div className="credential-group">
+          <div className="credential-group-heading">
+            <div>
+              <span className="credential-section-kicker nontech"><i /> 02 / NON-TECHNICAL</span>
+              <h3>Non-Technical Certificates</h3>
+              <p>Marketing, visual communication and creative skills that complement my engineering work.</p>
+            </div>
+            <span className="credential-count">{certificates.filter(c => c.category === "nonTechnical").length} credentials</span>
+          </div>
+          <div className="credentials-grid">{certificates.filter(c => c.category === "nonTechnical").map(c => <CertCard key={c.title} cert={c} onOpen={setOpen} />)}</div>
+        </div>
+        <a className="linkedin-credentials" href={linkedin} {...ext}><Linkedin size={17} /> See all credentials on LinkedIn <ArrowUpRight size={15} /></a>
       </div></section>
 
       <section className="section wrap" id="toolkit">
@@ -258,13 +277,20 @@ export default function App() {
     <footer className="footer wrap"><span>Designed with curiosity. Built with care.</span><span>© {new Date().getFullYear()} Manish Jaya Devadiga</span></footer>
     {open && <div className="modal" role="dialog" aria-modal="true" aria-label={open.title} onClick={() => setOpen(null)}>
       <button aria-label="Close" autoFocus><X /></button>
-      <div className="modal-cert" onClick={e => e.stopPropagation()}>
-        <Framed cert={open} />
-        <h3>{open.title}</h3>
-        <p>{open.issuer}{open.issued && ", issued " + open.issued}</p>
+      <div className="modal-cert credential-modal" onClick={e => e.stopPropagation()}>
+        <div className="credential-modal-head">
+          <span className="credential-modal-mark" style={{ "--brand-accent":issuerBadgeFor(open.issuer).accent, "--brand-background":issuerBadgeFor(open.issuer).background }}>
+            <b>{issuerBadgeFor(open.issuer).label}</b>
+          </span>
+          <div><small>Credential details</small><h3>{open.title}</h3></div>
+        </div>
+        <div className="credential-modal-facts">
+          <div><small>ISSUED BY</small><b>{open.issuer}</b></div>
+          {open.issued && <div><small>ISSUED</small><b>{open.issued}</b></div>}
+          {open.credentialId && <div className="credential-modal-id"><small>CREDENTIAL ID</small><b>{open.credentialId}</b></div>}
+        </div>
         <p>{open.about}</p>
-        {open.credentialId && <p>Credential ID: <b>{open.credentialId}</b></p>}
-        {open.link && <a className="btn btn-gold" href={open.link} {...ext}>Verify certificate</a>}
+        {open.link && <a className="btn btn-gold" href={open.link} {...ext}>Verify certificate <ArrowUpRight size={16} /></a>}
       </div>
     </div>}
   </>;
