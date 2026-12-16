@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { ArrowUpRight, Download, Github, Linkedin, Mail, Code2, Cloud, Database, Layers, Menu, X, GraduationCap } from "lucide-react";
 import GitActivity from "./GitActivity.jsx";
 import { certificates } from "./certificates.js";
-import { Guilloche, Developer, TasksArt, CloudArt, BusArt, CertArt, CreativeArt, MailIllustration, RoleArt } from "./art.jsx";
+import { Guilloche, Developer, TasksArt, CloudArt, BusArt, CreativeArt, MailIllustration, RoleArt } from "./art.jsx";
 
 const projects = [
  {title:"Team Task Tracker & Automated Reporting System",desc:"A desktop workflow tool for tracking team tasks and sending automated daily email reports.",tech:["C#",".NET Framework","Windows Forms","SQL Server","SMTP"],type:"dashboard",number:"01"},
@@ -74,21 +74,40 @@ function IdCard() {
   );
 }
 
+const issuerStyle = {
+  "EduBridge": ["gold", "#E9B949", true], "Amazon Web Services": ["gold", "#E9B949", true],
+  "GUVI Geek Networks, IITM Research Park": ["silver", "#0B8A4B"], "Great Learning": ["bronze", "#1D5FBF"],
+  "Alison": ["silver", "#C0443C"], "Coursera": ["gold", "#0A62C9"], "BitDegree": ["silver", "#6A4FC3"], "Google": ["bronze", "#2B59C3"],
+};
+
+function Framed({ cert }) {
+  const [frame, color, dark] = issuerStyle[cert.issuer] || ["gold", "#2B59C3"];
+  return (
+    <span className={"frame " + frame}>
+      {cert.image
+        ? <img className="frame-face" src={cert.image} alt={cert.title + " certificate"} loading="lazy" />
+        : <span className={"frame-face" + (dark ? " dark" : "")} style={{ "--c": color }}>
+            <span className="face-line">
+              <b>{cert.issuer.split(" Geek")[0]}</b>
+              <strong>{cert.title}</strong>
+              <em>Manish Jaya Devadiga</em>
+              <i className="seal" />
+            </span>
+          </span>}
+    </span>
+  );
+}
+
 function CertCard({ cert, onOpen }) {
   return (
-    <article className="cert">
-      {cert.image
-        ? <button className="cert-img" onClick={() => onOpen(cert)} aria-label={"View certificate: " + cert.title}><img src={cert.image} alt={cert.title + " certificate"} loading="lazy" /></button>
-        : <div className="cert-img"><CertArt kind={cert.art} /></div>}
-      <div className="cert-body">
-        <h3>{cert.title}</h3>
-        <b>{cert.issuer}</b>
-        <p>{cert.about}</p>
-        {cert.issued && <small className="cert-issued">Issued: {cert.issued}</small>}
-        {cert.credentialId && <small className="credential-id">Credential ID: <strong>{cert.credentialId}</strong></small>}
-        {cert.link && <a href={cert.link} {...ext}>Verify certificate <ArrowUpRight size={15} /></a>}
-      </div>
-    </article>
+    <button className="cert-hang" onClick={() => onOpen(cert)} aria-label={"View " + cert.title}>
+      <span className="lamp" /><span className="wires" />
+      <Framed cert={cert} />
+      <span className="plaque">
+        <b>{cert.title}</b>
+        <small>{cert.issuer.split(" Geek")[0]}{cert.issued && ", " + cert.issued}</small>
+      </span>
+    </button>
   );
 }
 
@@ -109,7 +128,7 @@ export default function App() {
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
     }), { threshold: 0.08 });
-    document.querySelectorAll(".heading, .about, .project, .role, .education article, .cert, .skills article, .beyond-grid, .contact").forEach(el => {
+    document.querySelectorAll(".heading, .about, .project, .role, .education article, .cert-wall, .skills article, .beyond-grid, .contact").forEach(el => {
       el.classList.add("reveal"); io.observe(el);
     });
     return () => io.disconnect();
@@ -201,9 +220,9 @@ export default function App() {
           </article>))}</div>
       </div></section>
 
-      <section className="section tint" id="certificates"><div className="wrap">
+      <section className="section cert-room" id="certificates"><div className="wrap">
         <Heading title="Certificates">Credentials earned through structured learning and hands-on cloud training.</Heading>
-        <div className="certs">{certificates.map(c => <CertCard key={c.title} cert={c} onOpen={setOpen} />)}</div>
+        <div className="cert-wall">{certificates.map(c => <CertCard key={c.title} cert={c} onOpen={setOpen} />)}</div>
         <a className="linkedin-credentials" href={linkedin} {...ext}><Linkedin size={17} /> See credentials on LinkedIn <ArrowUpRight size={15} /></a>
       </div></section>
 
@@ -239,7 +258,14 @@ export default function App() {
     <footer className="footer wrap"><span>Designed with curiosity. Built with care.</span><span>© {new Date().getFullYear()} Manish Jaya Devadiga</span></footer>
     {open && <div className="modal" role="dialog" aria-modal="true" aria-label={open.title} onClick={() => setOpen(null)}>
       <button aria-label="Close" autoFocus><X /></button>
-      <img src={open.image} alt={open.title + " certificate"} onClick={e => e.stopPropagation()} />
+      <div className="modal-cert" onClick={e => e.stopPropagation()}>
+        <Framed cert={open} />
+        <h3>{open.title}</h3>
+        <p>{open.issuer}{open.issued && ", issued " + open.issued}</p>
+        <p>{open.about}</p>
+        {open.credentialId && <p>Credential ID: <b>{open.credentialId}</b></p>}
+        {open.link && <a className="btn btn-gold" href={open.link} {...ext}>Verify certificate</a>}
+      </div>
     </div>}
   </>;
 }
