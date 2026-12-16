@@ -459,22 +459,6 @@ export default function App() {
         </div>
       </div></section>
 
-      <section className="section wrap" id="contact"><div className="contact">
-        <div>
-          <h2>Have an idea? Let’s talk.</h2>
-          <p>I’m happy to connect about software, interesting opportunities or ideas worth building. I’m based in Udupi, Karnataka.</p>
-          <div className="actions">
-            <a className="btn btn-gold" href={emailUrl} {...ext}><Mail size={17} /> Write me an email</a>
-            <a className="btn btn-line" {...resume}><Download size={17} /> Download resume</a>
-          </div>
-          <div className="contact-logos">
-            <a href={"mailto:" + email} aria-label="Email" title="Email"><Mail /></a>
-            <a href={linkedin} {...ext} aria-label="LinkedIn" title="LinkedIn"><Linkedin /></a>
-            <a href={github} {...ext} aria-label="GitHub" title="GitHub"><Github /></a>
-          </div>
-        </div>
-        <div className="contact-art"><MailIllustration /></div>
-      </div></section>
     </main>
     <footer className="footer wrap"><span>Designed with curiosity. Built with care.</span><span>© {new Date().getFullYear()} Manish Jaya Devadiga</span></footer>
     {open && <div className="modal" role="dialog" aria-modal="true" aria-label={open.title} onClick={() => setOpen(null)}>
