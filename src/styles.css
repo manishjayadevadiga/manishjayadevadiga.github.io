@@ -198,3 +198,46 @@ svg .a-bar{transform-origin:bottom;animation:bar 3.2s ease-in-out infinite}
 .linkedin-credentials{display:inline-flex;align-items:center;gap:9px;margin-top:27px;padding:11px 16px;border:1px solid #b9c8e3;border-radius:999px;text-decoration:none;font-size:14px;font-weight:600;color:var(--blue);background:#fff}
 .linkedin-credentials:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 @media(max-width:800px){.company-art,.company-art img{min-height:175px}.exposys-art img{min-height:0}.certs{max-width:none}}
+
+/* Refined company identity, compact credentials and a designed closing chapter */
+.mpi-art{background:linear-gradient(145deg,#f7fbff,#dceaff)}
+.mpi-brand-lockup{position:absolute;z-index:2;top:14px;left:14px;display:flex;align-items:center;gap:9px;padding:9px 12px;background:#fff;border:1px solid #e2eaf5;border-radius:10px;box-shadow:0 5px 18px #14213d16;color:#153c76}
+.mpi-brand-lockup>strong{font:800 25px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.08em;color:#174b91}
+.mpi-brand-lockup>span{display:grid;line-height:1.05}
+.mpi-brand-lockup b{font:700 13px "Public Sans",sans-serif}
+.mpi-brand-lockup small{font:500 8px "Public Sans",sans-serif;letter-spacing:.015em;color:#526b8b;margin-top:3px}
+.certs{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;max-width:none}
+.cert{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:stretch;border:1px solid #e0e7f2;border-radius:15px;min-height:132px;box-shadow:0 5px 16px #14213d08;transition:transform .22s,box-shadow .22s}
+.cert:hover{transform:translateY(-3px);box-shadow:0 12px 24px #14213d12}
+.cert-img{width:76px;height:100%;min-height:132px;display:grid;place-items:center;padding:9px;background:#f4f7fc}
+.cert-img svg{width:100%;height:auto;max-height:65px}
+.cert-img img{width:100%;height:100%;min-height:132px;aspect-ratio:auto;object-fit:cover}
+.cert-body{padding:13px 14px;min-width:0}
+.cert-body h3{font-size:16px;line-height:1.2;margin-bottom:5px}
+.cert-body b{font-size:12px;line-height:1.3;display:block}
+.cert-body p{font-size:12px;line-height:1.4;margin-top:5px}
+.cert-issued,.credential-id{font-size:10.5px;margin-top:4px;line-height:1.35}
+.cert-body a{font-size:12px;margin-top:7px}
+.linkedin-credentials{margin-top:22px}
+.beyond{position:relative;isolation:isolate;overflow:hidden;background:#14213d;color:#fff;padding-block:104px}
+.beyond:before,.beyond:after{content:"";position:absolute;z-index:-1;border:1px solid #ffffff16;border-radius:50%;width:580px;height:580px;right:-180px;top:-250px}
+.beyond:after{width:420px;height:420px;right:-95px;top:-170px;border-color:#ffb62738}
+.beyond-grid{grid-template-columns:.72fr 1.28fr;gap:64px}
+.beyond-art{position:relative;padding:20px;border-radius:28px;background:linear-gradient(145deg,#22365f,#192947);border:1px solid #ffffff18}
+.beyond-art svg{max-width:340px;filter:drop-shadow(0 18px 22px #0003)}
+.beyond-kicker{display:inline-block;color:#ffcb59;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:17px}
+.beyond h2{font-size:clamp(38px,4.8vw,60px);max-width:12ch}
+.beyond-copy>p{color:#c9d6ee;margin:18px 0 26px;max-width:58ch}
+.beyond-highlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.beyond-highlights article{padding:13px 15px;border:1px solid #ffffff20;border-radius:13px;background:#ffffff08;display:grid;gap:4px;transition:background .2s,transform .2s}
+.beyond-highlights article:hover{background:#ffffff14;transform:translateY(-3px)}
+.beyond-highlights b{font:700 15px "Bricolage Grotesque",sans-serif;color:#ffcb59}
+.beyond-highlights span{font-size:12px;line-height:1.45;color:#d6e0f2}
+.beyond-highlights .wide{grid-column:1/-1}
+.beyond-cta{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:24px;padding:16px 18px;border-radius:14px;background:#ffb627;color:#14213d;text-decoration:none;font-size:14px;font-weight:600;transition:transform .2s,background .2s}
+.beyond-cta:hover{transform:translateY(-3px);background:#ffd16f}
+.beyond-cta strong{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.footer{padding-top:24px}
+@media(max-width:1050px){.certs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.certs{grid-template-columns:1fr}.beyond-grid{grid-template-columns:1fr;gap:34px}.beyond-art{max-width:340px;margin-inline:auto;width:100%}.beyond{padding-block:72px}.mpi-brand-lockup{top:10px;left:10px}}
+@media(prefers-reduced-motion:reduce){.cert,.beyond-highlights article,.beyond-cta{transition:none}}
