@@ -100,25 +100,26 @@ const issuerBadges = {
 };
 const issuerBadgeFor = issuer => issuerBadges[issuer] || { label:"CERT", accent:"#5B6472", background:"#EEF1F5" };
 
-function CertCard({ cert, onOpen }) {
+function CertCard({ cert, onOpen, index }) {
   const brand = issuerBadgeFor(cert.issuer);
   return (
-    <button type="button" className={"credential-card " + cert.category} onClick={() => onOpen(cert)} aria-label={"View details for " + cert.title}>
-      <span className="credential-mark" style={{ "--brand-accent":brand.accent, "--brand-background":brand.background }}>
-        <b>{brand.label}</b>
-      </span>
-      <span className="credential-card-content">
-        <span className="credential-card-topline">
-          <small>{cert.category === "technical" ? "TECHNICAL" : "NON-TECHNICAL"}</small>
-          {cert.issued && <time>{cert.issued}</time>}
+    <button type="button" className={"hall-exhibit " + cert.category} onClick={() => onOpen(cert)} aria-label={"Open " + cert.title}>
+      <span className="hall-wire" />
+      <span className="hall-lamp" />
+      <span className="hall-frame">
+        <span className="hall-paper" style={{ "--brand-accent":brand.accent, "--brand-background":brand.background }}>
+          <span className="hall-paper-top"><b>{brand.label}</b><i /></span>
+          <strong>{cert.title}</strong>
+          <small>{cert.issuer}</small>
+          <span className="hall-recipient">MANISH JAYA DEVADIGA</span>
+          <span className="hall-seal">✦</span>
         </span>
+      </span>
+      <span className="hall-nameplate">
         <strong>{cert.title}</strong>
-        <span className="credential-issuer">{cert.issuer}</span>
-        <span className="credential-card-footer">
-          {cert.credentialId ? <small>ID: {cert.credentialId}</small> : <small>Course credential</small>}
-          {cert.link && <span className="credential-open">Verify <ArrowUpRight size={13} /></span>}
-        </span>
+        <small>{cert.issuer}{cert.issued ? " · " + cert.issued : ""}</small>
       </span>
+      <span className="hall-hint">VIEW CREDENTIAL <ArrowUpRight size={12} /></span>
     </button>
   );
 }
@@ -243,7 +244,7 @@ export default function App() {
             </div>
             <span className="credential-count">{certificates.filter(c => c.category === "technical").length} credentials</span>
           </div>
-          <div className="credentials-grid">{certificates.filter(c => c.category === "technical").map(c => <CertCard key={c.title} cert={c} onOpen={setOpen} />)}</div>
+          <div className="credentials-grid hall-grid">{certificates.filter(c => c.category === "technical").map(c => <CertCard key={c.title} cert={c} index={certificates.indexOf(c)} onOpen={setOpen} />)}</div>
         </div>
         <div className="credential-group">
           <div className="credential-group-heading">
@@ -254,7 +255,7 @@ export default function App() {
             </div>
             <span className="credential-count">{certificates.filter(c => c.category === "nonTechnical").length} credentials</span>
           </div>
-          <div className="credentials-grid">{certificates.filter(c => c.category === "nonTechnical").map(c => <CertCard key={c.title} cert={c} onOpen={setOpen} />)}</div>
+          <div className="credentials-grid hall-grid">{certificates.filter(c => c.category === "nonTechnical").map(c => <CertCard key={c.title} cert={c} index={certificates.indexOf(c)} onOpen={setOpen} />)}</div>
         </div>
         <a className="linkedin-credentials" href={linkedin} {...ext}><Linkedin size={17} /> See all credentials on LinkedIn <ArrowUpRight size={15} /></a>
       </div></section>
