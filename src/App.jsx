@@ -83,6 +83,8 @@ function CertCard({ cert, onOpen }) {
         <h3>{cert.title}</h3>
         <b>{cert.issuer}</b>
         <p>{cert.about}</p>
+        <small className="cert-issued">Issued: {cert.issued}</small>
+        {cert.credentialId && <small className="credential-id">Credential ID: <strong>{cert.credentialId}</strong></small>}
         {cert.link && <a href={cert.link} {...ext}>Verify certificate <ArrowUpRight size={15} /></a>}
       </div>
     </article>
@@ -201,6 +203,7 @@ export default function App() {
       <section className="section tint" id="certificates"><div className="wrap">
         <Heading title="Certificates">Credentials earned through structured learning and hands-on cloud training.</Heading>
         <div className="certs">{certificates.map(c => <CertCard key={c.title} cert={c} onOpen={setOpen} />)}</div>
+        <a className="linkedin-credentials" href={linkedin} {...ext}><Linkedin size={17} /> See credentials on LinkedIn <ArrowUpRight size={15} /></a>
       </div></section>
 
       <section className="section wrap" id="toolkit">
