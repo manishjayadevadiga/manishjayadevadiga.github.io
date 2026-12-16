@@ -62,3 +62,44 @@
 .collaboration-band:hover .collaboration-art img:first-child{transform:translateY(-5px) scale(1.02)}
 .collaboration-band:hover .collaboration-art img:last-child{transform:translateY(-3px) scale(1.025)}
 @media(max-width:700px){.collaboration-art img{height:170px}}
+
+
+/* Loading intro */
+body:not(.page-ready){overflow:hidden}
+.page-loader{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;background:#fff;opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}
+.page-loader.is-done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-inner{width:min(260px,70vw);text-align:center}
+.loader-name{font:800 24px Manrope;letter-spacing:-.07em;color:#17191d}
+.loader-name span{color:var(--red)}
+.loader-track{height:3px;background:#edf0f3;border-radius:4px;overflow:hidden;margin:20px 0 12px}
+.loader-track i{display:block;width:35%;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--red),var(--yellow),var(--green));animation:loader-progress 1.35s cubic-bezier(.65,0,.35,1) forwards}
+.loader-inner small{font:8px "DM Mono";letter-spacing:.16em;color:#929ba3}
+@keyframes loader-progress{to{width:100%}}
+/* More illustration-led storytelling */
+.work-visual-strip{display:grid;grid-template-columns:1.1fr repeat(3,1fr);gap:15px;align-items:center;margin-top:32px;padding:18px 20px;background:#fff;border:1px solid #e8edf3;border-radius:12px;overflow:hidden}
+.work-visual-caption span{font:8px "DM Mono";letter-spacing:.13em;color:var(--blue)}
+.work-visual-caption b{display:block;max-width:190px;margin-top:8px;font:700 16px/1.3 Manrope;letter-spacing:-.04em}
+.work-visual-strip img{width:100%;height:150px;object-fit:contain;transition:transform .55s ease}
+.work-visual-strip img:hover{transform:translateY(-7px) scale(1.04)}
+/* Animated work and education timelines */
+.experience-timeline,.education-timeline{position:relative}
+.timeline-cursor{position:absolute;z-index:4;left:-13px;top:0;width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid #dbe5f5;color:var(--blue);box-shadow:0 4px 16px #4285f42b;opacity:0;pointer-events:none;transform:translateY(0);transition:opacity .2s,transform .13s ease-out}
+.timeline-cursor span{font-size:13px}
+.timeline-cursor.is-following{opacity:1}
+.education-timeline{padding-left:0}
+.education-timeline:before{content:"";position:absolute;left:-9px;top:5px;bottom:6px;width:1px;background:linear-gradient(var(--blue),var(--red),var(--yellow),var(--green));opacity:.7}
+.education-item{position:relative;transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.education-item:before{content:"";position:absolute;left:-15px;top:24px;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--blue);box-shadow:0 0 0 4px #4285f410}
+.education-item:hover{transform:translateX(5px);border-color:#b8c9e7;box-shadow:0 9px 24px #1b2d460d}
+.timeline-item{transition:transform .35s ease}
+.timeline-item:hover{transform:translateX(5px)}
+.timeline-item:before{transition:background .25s,box-shadow .25s,transform .25s}
+.timeline-item:hover:before{background:var(--yellow);box-shadow:0 0 0 5px #fbbc0526;transform:scale(1.18)}
+.timeline-item.motion-in,.education-item.motion-in,.certificate-card.motion-in,.work-visual-strip img.motion-in,.collaboration-art img.motion-in{animation:timeline-enter .7s both;animation-delay:var(--motion-delay,0ms)}
+@keyframes timeline-enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.collaboration-art img{animation:illustration-sway 7s ease-in-out infinite}
+.collaboration-art img:nth-child(2){animation-delay:-3.5s}
+@keyframes illustration-sway{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-8px) rotate(.4deg)}}
+@media(max-width:900px){.work-visual-strip{grid-template-columns:repeat(3,1fr)}.work-visual-caption{grid-column:1/-1}.work-visual-caption b{max-width:none}}
+@media(max-width:700px){.work-visual-strip{grid-template-columns:1fr 1fr;gap:8px;padding:14px}.work-visual-caption{grid-column:1/-1}.work-visual-strip img{height:125px}.timeline-cursor{left:-12px}}
+@media(prefers-reduced-motion:reduce){.page-loader,.loader-track i,.timeline-item.motion-in,.education-item.motion-in,.certificate-card.motion-in,.work-visual-strip img.motion-in,.collaboration-art img{animation:none!important;transition:none!important}.page-loader{display:none!important}body:not(.page-ready){overflow:auto}.timeline-item,.education-item{transform:none!important}}
