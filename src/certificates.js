@@ -1,6 +1,6 @@
 // Credentials listed on Manish's public LinkedIn profile, plus AWS training credentials already supplied for the portfolio.
 export const certificates = [
-  { title:"AWS Cloud Practitioner", issuer:"EduBridge", issued:"Previously listed in portfolio", about:"Cloud concepts and core AWS services.", art:"cloud", credentialId:"", link:"" },
+  { title:"AWS Cloud Practitioner", issuer:"EduBridge", issued:"", about:"Cloud concepts and core AWS services.", art:"cloud", credentialId:"", link:"" },
   { title:"AWS re/Start Graduate", issuer:"Amazon Web Services", issued:"Previously listed in portfolio", about:"Hands-on cloud skills and career readiness training.", art:"rocket", credentialId:"", link:"" },
   { title:"Face Recognition App", issuer:"GUVI Geek Networks, IITM Research Park", issued:"Apr 2021", about:"Application development credential.", art:"cloud", credentialId:"JP6632c1d2v61U84b9", link:"" },
   { title:"Python", issuer:"GUVI Geek Networks, IITM Research Park", issued:"Apr 2021", about:"Python programming fundamentals.", art:"rocket", credentialId:"e64991Z0y99fOR661l", link:"" },
