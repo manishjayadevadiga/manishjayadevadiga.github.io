@@ -30,7 +30,7 @@ svg{display:block}
 .hero-word-im{animation-delay:.34s}
 .hero-word-name{position:relative;color:var(--gold);animation-delay:.5s}
 .hero-title-period{color:#fff}
-.hero-title-name:after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:4px;border-radius:9px;background:linear-gradient(90deg,#4285F4 0 25%,#EA4335 25% 50%,#FBBC05 50% 75%,#34A853 75%);transform:scaleX(0);transform-origin:left;animation:heroUnderline .65s .95s ease-out forwards}
+.hero-word-name:after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:4px;border-radius:9px;background:linear-gradient(90deg,#4285F4 0 25%,#EA4335 25% 50%,#FBBC05 50% 75%,#34A853 75%);transform:scaleX(0);transform-origin:left;animation:heroUnderline .65s .95s ease-out forwards}
 .hero-title-rest{display:grid;gap:2px;font-size:.72em;line-height:1.16}
 .hero-title-rest span{display:block;opacity:0;translate:0 18px;animation:heroLineIn .7s cubic-bezier(.2,.75,.25,1) forwards}
 .hero-title-rest span:first-child{animation-delay:.82s}
@@ -38,7 +38,7 @@ svg{display:block}
 @keyframes heroWordIn{to{opacity:1;filter:blur(0);translate:0 0}}
 @keyframes heroLineIn{to{opacity:1;translate:0 0}}
 @keyframes heroUnderline{to{transform:scaleX(1)}}
-@media(prefers-reduced-motion:reduce){.hero-word,.hero-title-rest span{opacity:1;filter:none;translate:none;animation:none}.hero-title-name:after{transform:scaleX(1);animation:none}}
+@media(prefers-reduced-motion:reduce){.hero-word,.hero-title-rest span{opacity:1;filter:none;translate:none;animation:none}.hero-word-name:after{transform:scaleX(1);animation:none}}
 .hero h1{font-size:clamp(42px,5.6vw,74px);font-weight:700}
 .hero-copy>p{margin:26px 0 34px;color:#C9D6EE;font-size:19px;max-width:55ch}
 .actions{display:flex;gap:12px;flex-wrap:wrap}
