@@ -75,14 +75,28 @@ function IdCard() {
 }
 
 const issuerBadges = {
-  "EduBridge": { label:"EB", accent:"#B98000", background:"#FFF4CF" },
-  "Amazon Web Services": { label:"aws", accent:"#D97706", background:"#FFF0D5" },
-  "GUVI Geek Networks, IITM Research Park": { label:"GUVI", accent:"#16834A", background:"#E4F4E9" },
-  "Great Learning": { label:"GL", accent:"#2767C7", background:"#E8F0FE" },
-  "Alison": { label:"A", accent:"#B64A45", background:"#FCE9E7" },
-  "Coursera": { label:"Co", accent:"#1769AA", background:"#E4F2FB" },
+  "EduBridge Learning": { label:"EB", accent:"#B98000", background:"#FFF4CF" },
+  "Amazon Web Services (AWS)": { label:"aws", accent:"#D97706", background:"#FFF0D5" },
+  "HCL GUVI": { label:"GUVI", accent:"#16834A", background:"#E4F4E9" },
+  "Great Learning Academy": { label:"GL", accent:"#2767C7", background:"#E8F0FE" },
+  "ASEAN Online Education (AOE)": { label:"AOE", accent:"#B64A45", background:"#FCE9E7" },
+  "Coursera — University of California, Irvine": { label:"Co", accent:"#1769AA", background:"#E4F2FB" },
+  "Coursera — University of Michigan": { label:"Co", accent:"#1769AA", background:"#E4F2FB" },
   "BitDegree": { label:"BD", accent:"#7054B7", background:"#F0EBFC" },
-  "Google": { label:"G", accent:"#4285F4", background:"#EAF1FE" }
+  "Google": { label:"G", accent:"#4285F4", background:"#EAF1FE" },
+  "be ser0x": { label:"AI", accent:"#7054B7", background:"#F0EBFC" },
+  "JS Academy - India": { label:"JS", accent:"#B98000", background:"#FFF4CF" },
+  "Learnmall": { label:"LM", accent:"#16834A", background:"#E4F4E9" },
+  "Shri Madhwa Vadiraja Institute of Technology & Management": { label:"SMV", accent:"#2767C7", background:"#E8F0FE" },
+  "Indian Society for Technical Education": { label:"ISTE", accent:"#1769AA", background:"#E4F2FB" },
+  "Apna College": { label:"APNA", accent:"#B64A45", background:"#FCE9E7" },
+  "LearnTube.ai": { label:"LT", accent:"#7054B7", background:"#F0EBFC" },
+  "upGrad": { label:"up", accent:"#B64A45", background:"#FCE9E7" },
+  "Capgemini / TNS India Foundation": { label:"CAP", accent:"#1769AA", background:"#E4F2FB" },
+  "MicroDegree": { label:"MD", accent:"#16834A", background:"#E4F4E9" },
+  "Udemy": { label:"U", accent:"#A435F0", background:"#F4E8FF" },
+  "GrowthSchool": { label:"GS", accent:"#B98000", background:"#FFF4CF" },
+  "TNS India Foundation": { label:"TNS", accent:"#2767C7", background:"#E8F0FE" }
 };
 const issuerBadgeFor = issuer => issuerBadges[issuer] || { label:"CERT", accent:"#5B6472", background:"#EEF1F5" };
 
