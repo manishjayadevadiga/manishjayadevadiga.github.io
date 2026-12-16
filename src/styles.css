@@ -179,3 +179,22 @@ svg .a-type{transform-origin:left;animation:type 4s ease-out infinite}
 svg .a-bar{transform-origin:bottom;animation:bar 3.2s ease-in-out infinite}
 @keyframes bar{0%{scale:1 .15}40%,100%{scale:1 1}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;translate:none!important}*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Experience imagery and expanded credentials */
+.company-art{position:relative;min-height:220px;overflow:hidden;background:#e9f0fd}
+.company-art img{display:block;width:100%;height:100%;min-height:220px;object-fit:cover;position:absolute;inset:0;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.role:hover .company-art img{transform:scale(1.055)}
+.company-art:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(13,25,48,.75))}
+.company-art>span{position:absolute;z-index:1;bottom:15px;left:17px;color:#fff;font:700 11px "Public Sans",sans-serif;letter-spacing:.12em;text-shadow:0 2px 8px #0007}
+.exposys-art{background:#eef4fb}
+.exposys-art img{position:relative;inset:auto;width:82%;height:auto;min-height:0;max-height:150px;object-fit:contain;margin:auto;padding:22px;background:#fff;border-radius:12px;box-shadow:0 12px 35px #14213d12}
+.exposys-art:after{display:none}
+.exposys-art>span{color:#3d628d;text-shadow:none;bottom:12px;left:0;right:0;text-align:center}
+.mpi-art img{filter:saturate(.88)}
+#education .education{margin-top:6px}
+.cert-issued,.credential-id{display:block;margin-top:8px;color:#69758a;font-size:13px;line-height:1.5}
+.credential-id{overflow-wrap:anywhere}
+.credential-id strong{font-weight:700;color:var(--ink)}
+.linkedin-credentials{display:inline-flex;align-items:center;gap:9px;margin-top:27px;padding:11px 16px;border:1px solid #b9c8e3;border-radius:999px;text-decoration:none;font-size:14px;font-weight:600;color:var(--blue);background:#fff}
+.linkedin-credentials:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(max-width:800px){.company-art,.company-art img{min-height:175px}.exposys-art img{min-height:0}.certs{max-width:none}}
