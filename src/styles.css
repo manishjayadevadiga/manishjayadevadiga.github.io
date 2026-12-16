@@ -385,3 +385,8 @@ img.frame-face{padding:0}
 .credential-modal-facts small{color:#7a8799}
 @media(max-width:980px){.credentials-grid.hall-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){.credentials-grid.hall-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 10px}.hall-paper{min-height:140px;padding:15px 8px}.hall-frame{padding:7px}.hall-nameplate{width:94%;min-height:58px}.credential-group-heading{align-items:start;flex-direction:column;gap:12px}}
+
+/* Original certificate artwork in the Hall of Fame */
+.hall-original-art{display:block;width:100%;height:auto;aspect-ratio:1.42;object-fit:contain;background:#fff}
+.hall-frame:has(.hall-original-art){padding:8px;background:linear-gradient(135deg,#f8df8d,#b88627 18%,#f9e8ad 36%,#9b6a1e 60%,#f4d77d)}
+.credential-original-full{display:block;width:100%;max-height:min(65vh,720px);object-fit:contain;background:#f6f7f9;border:1px solid #e4e8ee;border-radius:8px;margin:20px 0}
