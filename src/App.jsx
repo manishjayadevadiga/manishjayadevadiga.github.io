@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { ArrowUpRight, Github, Linkedin, Mail, Code2, Cloud, Database, Layers, Menu, X, GraduationCap } from "lucide-react";
+import { ArrowUpRight, Download, Github, Linkedin, Mail, Code2, Cloud, Database, Layers, Menu, X, GraduationCap } from "lucide-react";
 import { certificates } from "./certificates.js";
-import { Guilloche, Developer, TasksArt, CloudArt, BusArt, CertArt, CreativeArt, MailIllustration } from "./art.jsx";
+import { Guilloche, Developer, TasksArt, CloudArt, BusArt, CertArt, CreativeArt, MailIllustration, RoleArt } from "./art.jsx";
 
 const projects = [
  {title:"Team Task Tracker & Automated Reporting System",desc:"A desktop workflow tool for tracking team tasks and sending automated daily email reports.",tech:["C#",".NET Framework","Windows Forms","SQL Server","SMTP"],type:"dashboard",number:"01"},
@@ -32,6 +32,19 @@ const email = "manishjayadevadiga@gmail.com";
 const emailUrl = "https://mail.google.com/mail/?view=cm&fs=1&to=manishjayadevadiga%40gmail.com";
 const linkedin = "https://www.linkedin.com/in/manishjayadevadiga";
 const github = "https://github.com/manishjayadevadiga";
+const resume = { href: "/Manish_Jaya_Devadiga_Resume.pdf", download: "Manish_Jaya_Devadiga_Resume.pdf" };
+const roleArt = ["lead", "learn", "data"];
+
+function Loader() {
+  return (
+    <div className="loader" aria-hidden="true">
+      <div className="loader-mark"><Guilloche className="loader-rosette" /><b>MJD</b></div>
+      <p>Manish Jaya Devadiga</p>
+      <div className="loader-bar"><i /></div>
+    </div>
+  );
+}
+
 const ext = { target: "_blank", rel: "noreferrer" };
 
 function IdCard() {
@@ -83,6 +96,21 @@ function Heading({ title, children }) {
 export default function App() {
   const [menu, setMenu] = useState(false);
   const [open, setOpen] = useState(null);
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    const t = setTimeout(() => setLoading(false), 2100);
+    return () => clearTimeout(t);
+  }, []);
+  useEffect(() => {
+    if (loading || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }), { threshold: 0.08 });
+    document.querySelectorAll(".heading, .about, .project, .role, .education article, .cert, .skills article, .beyond-grid, .contact").forEach(el => {
+      el.classList.add("reveal"); io.observe(el);
+    });
+    return () => io.disconnect();
+  }, [loading]);
   useEffect(() => {
     if (!open) return;
     const k = e => e.key === "Escape" && setOpen(null);
@@ -90,6 +118,7 @@ export default function App() {
     return () => removeEventListener("keydown", k);
   }, [open]);
   const links = [["story", "About"], ["work", "Projects"], ["journey", "Experience"], ["certificates", "Certificates"], ["toolkit", "Skills"]];
+  if (loading) return <Loader />;
   return <>
     <header className="header"><nav className="wrap nav">
       <a className="brand" href="#home">Manish J. Devadiga</a>
@@ -105,7 +134,8 @@ export default function App() {
           <h1>Hi, I’m Manish. I build software that makes work simpler.</h1>
           <p>Software developer at Manipal Payment and Identity Solutions. I work with C#, .NET and SQL Server to automate workflows and ship dependable applications.</p>
           <div className="actions">
-            <a className="btn btn-gold" href="#work">See my projects</a>
+            <a className="btn btn-gold" {...resume}><Download size={18} /> Download resume</a>
+            <a className="btn btn-line" href="#work">See my projects</a>
             <a className="btn btn-line" href={emailUrl} {...ext}><Mail size={17} /> Email me</a>
           </div>
           <div className="socials">
@@ -142,13 +172,16 @@ export default function App() {
       <section className="section wrap" id="journey">
         <Heading title="Experience and education">From the classroom to production software.</Heading>
         <div className="journey">
-          <div className="timeline">{experience.map(e => (
-            <article key={e.role} className={e.current ? "current" : ""}>
-              <time>{e.date.replace(" — ", " to ").toLowerCase().replace(/\b(oct|aug|sep|now)\b/g, m => m[0].toUpperCase() + m.slice(1))}</time>
-              <h3>{e.role}</h3>
-              <h4>{e.company}, {e.place}</h4>
-              <ul>{e.points.map(p => <li key={p}>{p}</li>)}</ul>
-              <div className="tags">{e.tags.map(t => <span key={t}>{t}</span>)}</div>
+          <div className="roles">{experience.map((e, i) => (
+            <article key={e.role} className={"role" + (e.current ? " current" : "")}>
+              <div className="role-art"><RoleArt kind={roleArt[i]} /></div>
+              <div className="role-body">
+                <time>{e.date.replace(" — ", " to ").toLowerCase().replace(/\b(oct|aug|sep|now)\b/g, m => m[0].toUpperCase() + m.slice(1))}</time>
+                <h3>{e.role}</h3>
+                <h4>{e.company}, {e.place}</h4>
+                <ul>{e.points.map(p => <li key={p}>{p}</li>)}</ul>
+                <div className="tags">{e.tags.map(t => <span key={t}>{t}</span>)}</div>
+              </div>
             </article>))}</div>
           <div className="education">{education.map(e => (
             <article key={e.name}>
@@ -192,12 +225,15 @@ export default function App() {
         <div>
           <h2>Have an idea? Let’s talk.</h2>
           <p>I’m happy to connect about software, interesting opportunities or ideas worth building. I’m based in Udupi, Karnataka.</p>
-          <a className="btn btn-gold" href={emailUrl} {...ext}><Mail size={17} /> Write me an email</a>
-          <ul>
-            <li><a href={"mailto:" + email}>{email}</a></li>
-            <li><a href={linkedin} {...ext}>linkedin.com/in/manishjayadevadiga</a></li>
-            <li><a href={github} {...ext}>github.com/manishjayadevadiga</a></li>
-          </ul>
+          <div className="actions">
+            <a className="btn btn-gold" href={emailUrl} {...ext}><Mail size={17} /> Write me an email</a>
+            <a className="btn btn-line" {...resume}><Download size={17} /> Download resume</a>
+          </div>
+          <div className="contact-logos">
+            <a href={"mailto:" + email} aria-label="Email" title="Email"><Mail /></a>
+            <a href={linkedin} {...ext} aria-label="LinkedIn" title="LinkedIn"><Linkedin /></a>
+            <a href={github} {...ext} aria-label="GitHub" title="GitHub"><Github /></a>
+          </div>
         </div>
         <div className="contact-art"><MailIllustration /></div>
       </div></section>
