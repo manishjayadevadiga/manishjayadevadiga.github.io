@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { ArrowUpRight, Download, Github, Linkedin, Mail, Code2, Cloud, Database, Layers, Menu, X, GraduationCap } from "lucide-react";
 import GitActivity from "./GitActivity.jsx";
 import Creative from "./Creative.jsx";
+import Skills from "./Skills.jsx";
 import { certificates } from "./certificates.js";
 import { Guilloche, Developer, TasksArt, CloudArt, BusArt, CreativeArt, MailIllustration, RoleArt } from "./art.jsx";
 
@@ -142,7 +143,7 @@ export default function App() {
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
     }), { threshold: 0.08 });
-    document.querySelectorAll(".heading, .about, .project, .role, .education article, .cert-wall, .skills article, .beyond-grid, .contact").forEach(el => {
+    document.querySelectorAll(".heading, .about, .project, .role, .education article, .cert-wall, .skill-groups article, .beyond-grid, .contact").forEach(el => {
       el.classList.add("reveal"); io.observe(el);
     });
     return () => io.disconnect();
@@ -266,11 +267,7 @@ export default function App() {
 
       <section className="section wrap" id="toolkit">
         <Heading title="Skills and tools">What I use at work and in my own projects.</Heading>
-        <div className="skills">{skills.map(s => (
-          <article key={s.title}>
-            <span className={"skill-icon " + s.color}><s.icon size={22} /></span>
-            <div><h3>{s.title}</h3><p>{s.text.replaceAll(" · ", ", ")}</p></div>
-          </article>))}</div>
+        <Skills />
       </section>
 
       <GitActivity />
