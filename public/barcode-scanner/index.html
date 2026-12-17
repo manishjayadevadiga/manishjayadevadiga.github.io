@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101714"><meta name="description" content="ScanIQ is a free browser-based barcode and QR scanner. Scan with your camera or upload an image to decode product codes and links.">
+<title>ScanIQ — Smart Barcode Scanner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#101714;--panel:#17231d;--panel2:#1c2b23;--line:#304239;--text:#f3f7ef;--muted:#a7b6a8;--lime:#c5f36b;--green:#8fbd52;--red:#ff8d80}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#203b2b 0,transparent 34%),var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;min-height:100vh}a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{height:76px;border-bottom:1px solid #ffffff12;display:flex;align-items:center}.nav{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;letter-spacing:-.5px}.brand-mark{width:36px;height:36px;border-radius:11px;background:var(--lime);display:grid;place-items:center;color:#142017}.brand-mark svg{width:22px}.back{font-size:13px;color:var(--muted);text-decoration:none}.back:hover{color:var(--lime)}
+.hero{padding:55px 0 28px}.eyebrow{font:11px "DM Mono",monospace;letter-spacing:2px;color:var(--lime);text-transform:uppercase}.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.03;letter-spacing:-3px;margin:14px 0}.hero h1 span{color:var(--lime)}.hero p{color:var(--muted);max-width:630px;line-height:1.7;margin:0}
+.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;padding:20px 0 65px}.panel{background:linear-gradient(145deg,#1b2a22,#152019);border:1px solid var(--line);border-radius:22px;padding:22px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.panel h2{font-size:17px;margin:0;letter-spacing:-.3px}.step{font:11px "DM Mono",monospace;color:var(--lime)}
+.tabs{display:flex;gap:7px;padding:5px;background:#0e1712;border-radius:12px;margin-bottom:16px}.tab{border:0;border-radius:9px;background:transparent;color:var(--muted);padding:10px 13px;font:600 12px Manrope;cursor:pointer;flex:1}.tab.active{background:var(--lime);color:#142017}
+#reader{width:100%;min-height:245px;border:1px dashed #53695a;border-radius:15px;overflow:hidden;background:#0c130f;display:grid;place-items:center}#reader video{object-fit:cover;border-radius:12px}#reader img{max-width:100%}#reader__dashboard_section_csr button,#reader__dashboard_section_fsr button{background:var(--lime)!important;color:#132018!important;border:0!important;border-radius:8px!important;padding:9px 12px!important;font:600 12px Manrope!important}#reader__status_span{color:var(--muted)!important;font:12px Manrope!important}
+.camera-placeholder{text-align:center;padding:35px 18px;color:var(--muted)}.camera-placeholder svg{width:38px;height:38px;color:var(--lime);margin-bottom:10px}.camera-placeholder strong{display:block;color:var(--text);font-size:14px}.camera-placeholder small{display:block;margin-top:6px;font-size:12px}
+.controls{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}.btn{border:0;border-radius:11px;padding:12px 16px;font:700 12px Manrope;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}.primary{background:var(--lime);color:#142017}.secondary{background:#283a2e;color:var(--text);border:1px solid #405746}.btn:disabled{opacity:.45;cursor:not-allowed}.upload{position:relative;overflow:hidden}.upload input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.hint{font-size:11px;color:var(--muted);line-height:1.6;margin:14px 0 0}
+.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;margin-top:13px}.dot{width:7px;height:7px;border-radius:50%;background:#718174}.dot.live{background:var(--lime);box-shadow:0 0 0 4px #c5f36b20}
+.result-empty{min-height:335px;display:grid;place-items:center;text-align:center;color:var(--muted);padding:25px}.result-empty svg{width:48px;height:48px;color:#69806c;margin-bottom:12px}.result-empty strong{display:block;color:var(--text);font-size:14px}.result-empty small{display:block;font-size:11px;line-height:1.6;max-width:240px;margin-top:7px}
+.result-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.format{font:11px "DM Mono",monospace;color:var(--lime);background:#c5f36b16;border:1px solid #c5f36b40;padding:6px 9px;border-radius:7px}.result-actions{display:flex;gap:7px}.icon-btn{border:1px solid var(--line);background:#203027;color:var(--text);border-radius:8px;padding:7px 10px;font-size:11px;cursor:pointer}
+.raw-label,.meta-label{font:10px "DM Mono",monospace;color:var(--muted);letter-spacing:1px;text-transform:uppercase}.raw{background:#0e1712;border:1px solid #2c4032;border-radius:12px;padding:14px;margin:8px 0 18px;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.7 "DM Mono",monospace;color:#e8f0e5;max-height:150px;overflow:auto}.classification{font-size:12px;color:var(--muted);line-height:1.6}.classification a{color:var(--lime);overflow-wrap:anywhere}.product{border-top:1px solid var(--line);padding-top:17px;margin-top:17px}.product-head{display:flex;gap:13px;align-items:center}.product-img{width:72px;height:82px;object-fit:contain;background:#f7f8f3;border-radius:10px;padding:5px}.product h3{font-size:16px;margin:0 0 5px}.product p{font-size:11px;color:var(--muted);margin:0;line-height:1.6}.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.product-grid div{background:#0e1712;border-radius:10px;padding:11px}.product-grid b{display:block;font-size:12px;margin-top:5px;line-height:1.5}.lookup-note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}
+.history{margin-top:15px}.history-list{display:grid;gap:7px;margin-top:12px}.history-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#101a14;border:1px solid #2b3c30;border-radius:10px;padding:10px 12px;text-align:left;color:var(--text);cursor:pointer}.history-item span{font:11px "DM Mono",monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.history-item small{color:var(--muted);font-size:10px;white-space:nowrap}.history-empty{font-size:11px;color:var(--muted)}
+footer{border-top:1px solid #ffffff12;padding:20px 0 30px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.footbrand{color:var(--lime);font-weight:800}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--lime);color:#142017;padding:10px 15px;border-radius:10px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.hero{padding-top:42px}.result-empty{min-height:180px}}@media(max-width:480px){.wrap{width:min(100% - 26px,1120px)}.panel{padding:15px;border-radius:17px}.hero h1{letter-spacing:-2px}.product-grid{grid-template-columns:1fr}.back{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v16M7 4v16M11 4v16M14 4v16M17 4v16M20 4v16"/></svg></span>ScanIQ</a><a class="back" href="/">← Back to Manish's portfolio</a></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">UTILITY / 001 — BROWSER-BASED SCANNER</div><h1>Every code has a<br><span>story to tell.</span></h1><p>Scan a barcode or QR code with your camera, or upload an image. Decode the data instantly and look up available product information.</p></section>
+<section class="layout">
+<div class="panel">
+<div class="panel-head"><h2>Scanner</h2><span class="step">01 / INPUT</span></div>
+<div class="tabs"><button class="tab active" id="cameraTab">Live camera</button><button class="tab" id="uploadTab">Upload image</button></div>
+<div id="reader"><div class="camera-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h3l2-3h8l2 3h3v13H3z"/><circle cx="12" cy="13" r="4"/></svg><strong>Ready when you are</strong><small>Start your camera to scan a code</small></div></div>
+<div class="controls" id="cameraControls"><button class="btn primary" id="startBtn">◎ Start camera</button><button class="btn secondary" id="stopBtn" disabled>Stop camera</button></div>
+<div class="controls" id="uploadControls" hidden><label class="btn primary upload">↑ Choose barcode image<input id="fileInput" type="file" accept="image/*"></label><button class="btn secondary" id="clearFile">Clear</button></div>
+<div class="status"><i class="dot" id="statusDot"></i><span id="statusText">Camera is off · Your camera is only used when you start scanning.</span></div>
+<p class="hint">Tip: Allow camera access and hold the barcode steady inside the frame. Camera scanning requires HTTPS and browser permission.</p>
+</div>
+<div class="panel">
+<div class="panel-head"><h2>Scan result</h2><span class="step">02 / DECODE</span></div>
+<div id="result"><div class="result-empty"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 4v16M7 4v16M11 4v16M14 4v16M17 4v16M20 4v16"/></svg><strong>No barcode scanned yet</strong><small>Your decoded content and product details will appear here.</small></div></div></div>
+<div class="history"><div class="panel-head"><h2>Recent scans</h2><button class="icon-btn" id="clearHistory">Clear history</button></div><div id="historyList" class="history-list"><div class="history-empty">Scans from this session will appear here.</div></div></div>
+</div>
+</section>
+</main>
+<footer class="wrap"><span><span class="footbrand">ScanIQ</span> · Built by Manish Jaya Devadiga</span><span>Barcode decoding happens in your browser. Product data provided by Open Food Facts.</span></footer>
+<div class="toast" id="toast">Copied to clipboard</div>
+<script>
+(() => {
+const $=id=>document.getElementById(id);
+let scanner=null, running=false, mode="camera", lastText="", history=[];
+const formats=[
+Html5QrcodeSupportedFormats.QR_CODE,Html5QrcodeSupportedFormats.EAN_13,Html5QrcodeSupportedFormats.EAN_8,
+Html5QrcodeSupportedFormats.UPC_A,Html5QrcodeSupportedFormats.UPC_E,Html5QrcodeSupportedFormats.CODE_128,
+Html5QrcodeSupportedFormats.CODE_39,Html5QrcodeSupportedFormats.CODE_93,Html5QrcodeSupportedFormats.ITF,
+Html5QrcodeSupportedFormats.CODABAR,Html5QrcodeSupportedFormats.DATA_MATRIX,Html5QrcodeSupportedFormats.PDF_417,
+Html5QrcodeSupportedFormats.AZTEC
+];
+function setStatus(text,live=false){$("statusText").textContent=text;$("statusDot").classList.toggle("live",live)}
+function toast(text){$("toast").textContent=text;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1800)}
+function showEmpty(){ $("result").innerHTML='<div class="result-empty"><div><strong>No barcode scanned yet</strong><small>Your decoded content and product details will appear here.</small></div></div>'; }
+function classify(text){
+ if(/^https?:\/\//i.test(text))return 'Website URL · <a href="'+escapeAttr(text)+'" target="_blank" rel="noopener">Open detected link ↗</a>';
+ if(/^mailto:/i.test(text)||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text))return 'Email address · <a href="'+escapeAttr(text.startsWith("mailto:")?text:"mailto:"+text)+'">Compose email ↗</a>';
+ if(/^tel:/i.test(text)||/^\+?[\d\s().-]{7,}$/.test(text))return 'Phone number · <a href="'+escapeAttr(text.startsWith("tel:")?text:"tel:"+text)+'">Call number ↗</a>';
+ if(/^WIFI:/i.test(text))return 'Wi-Fi network configuration';
+ if(/^BEGIN:VCARD/i.test(text))return 'Contact card (vCard)';
+ if(/^SMSTO:/i.test(text))return 'SMS message';
+ return 'Text / encoded data';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function escapeAttr(s){return escapeHtml(s)}
+async function lookupProduct(code,box){
+ box.innerHTML='<div class="product"><span class="meta-label">PRODUCT LOOKUP</span><p class="lookup-note">Checking Open Food Facts for this product code…</p></div>';
+ try{
+  const res=await fetch('https://world.openfoodfacts.org/api/v2/product/'+encodeURIComponent(code)+'.json?fields=product_name,brands,quantity,image_url,categories,ingredients_text,nutriscore_grade,ecoscore_grade,countries');
+  if(!res.ok)throw new Error("Lookup unavailable");
+  const data=await res.json();
+  if(data.status!==1||!data.product){box.innerHTML='<div class="product"><span class="meta-label">PRODUCT LOOKUP</span><p class="lookup-note">No matching food product was found in Open Food Facts. The barcode itself was decoded successfully.</p><p class="lookup-note"><a href="https://www.google.com/search?q='+encodeURIComponent(code)+'" target="_blank" rel="noopener">Search this code on the web ↗</a></p></div>';return}
+  const p=data.product;
+  box.innerHTML='<div class="product"><span class="meta-label">PRODUCT MATCH · OPEN FOOD FACTS</span><div class="product-head" style="margin-top:12px">'+(p.image_url?'<img class="product-img" src="'+escapeAttr(p.image_url)+'" alt="Product image" loading="lazy">':'')+'<div><h3>'+escapeHtml(p.product_name||"Name not provided")+'</h3><p>'+escapeHtml([p.brands,p.quantity].filter(Boolean).join(" · ")||"Brand and quantity not listed")+'</p></div></div><div class="product-grid">'+(p.categories?'<div><span class="meta-label">CATEGORIES</span><b>'+escapeHtml(p.categories.split(",").slice(0,3).join(", "))+'</b></div>':'')+(p.countries?'<div><span class="meta-label">COUNTRIES</span><b>'+escapeHtml(p.countries)+'</b></div>':'')+(p.nutriscore_grade?'<div><span class="meta-label">NUTRI-SCORE</span><b>'+escapeHtml(p.nutriscore_grade.toUpperCase())+'</b></div>':'')+(p.ecoscore_grade?'<div><span class="meta-label">ECO-SCORE</span><b>'+escapeHtml(p.ecoscore_grade.toUpperCase())+'</b></div>':'')+'</div>'+(p.ingredients_text?'<p class="lookup-note"><b>Ingredients:</b> '+escapeHtml(p.ingredients_text.slice(0,500))+'</p>':'')+'<p class="lookup-note">Product information is community-contributed and may be incomplete or outdated. <a href="https://world.openfoodfacts.org/product/'+encodeURIComponent(code)+'" target="_blank" rel="noopener">View source ↗</a></p></div>';
+ }catch(e){box.innerHTML='<div class="product"><span class="meta-label">PRODUCT LOOKUP</span><p class="lookup-note">Product lookup is temporarily unavailable. Your decoded barcode data is still shown above.</p></div>'}
+}
+function addHistory(text,format){
+ if(history.some(x=>x.text===text))return;
+ history.unshift({text,format});history=history.slice(0,8);renderHistory();
+}
+function renderHistory(){
+ $("historyList").innerHTML=history.length?history.map((h,i)=>'<button class="history-item" data-index="'+i+'"><span>'+escapeHtml(h.text)+'</span><small>'+escapeHtml(h.format)+'</small></button>').join(""):'<div class="history-empty">Scans from this session will appear here.</div>';
+ $("historyList").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>renderResult(history[Number(b.dataset.index)].text,history[Number(b.dataset.index)].format,false)));
+}
+async function renderResult(text,format,remember=true){
+ lastText=text;
+ const isProduct=/^(\d{8}|\d{12,14})$/.test(text);
+ $("result").innerHTML='<div class="result-top"><span class="format">'+escapeHtml(format||"DECODED")+'</span><div class="result-actions"><button class="icon-btn" id="copyResult">Copy</button></div></div><div class="raw-label">DECODED CONTENT</div><div class="raw">'+escapeHtml(text)+'</div><div class="classification">'+classify(text)+'</div><div id="productBox"></div>';
+ $("copyResult").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(text);toast("Copied to clipboard")}catch(e){toast("Clipboard access unavailable")}});
+ if(remember)addHistory(text,format||"CODE");
+ if(isProduct)await lookupProduct(text,$("productBox"));
+ else if(/^https?:\/\//i.test(text))$("productBox").innerHTML='<div class="product"><span class="meta-label">LINK PREVIEW</span><p class="lookup-note">This code contains a web address. Check the destination before opening it.</p></div>';
+ else if(/^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(text))$("productBox").innerHTML='<div class="product"><span class="meta-label">EMAIL CONTENT</span><p class="lookup-note">This code contains an email address.</p></div>';
+}
+async function startCamera(){
+ if(!window.Html5Qrcode){setStatus("Scanner library could not load. Check your connection.");return}
+ if(!scanner)scanner=new Html5Qrcode("reader",{verbose:false,formatsToSupport:formats});
+ try{
+  await scanner.start({facingMode:"environment"},{fps:10,qrbox:(w,h)=>({width:Math.min(w*.78,340),height:Math.min(h*.42,180)}),aspectRatio:1.333},(decoded,info)=>{if(decoded&&decoded!==lastText){renderResult(decoded,info?.result?.format?.formatName||"BARCODE");setStatus("Code detected successfully",true)}},()=>{});
+  running=true;$("startBtn").disabled=true;$("stopBtn").disabled=false;setStatus("Camera is active · Point it at a barcode",true);
+ }catch(e){setStatus("Could not start camera. Allow camera access and try again.");toast("Camera permission or device unavailable")}
+}
+async function stopCamera(){
+ if(scanner&&running){try{await scanner.stop()}catch(e){}running=false}
+ $("startBtn").disabled=false;$("stopBtn").disabled=true;setStatus("Camera is off");
+}
+function switchMode(next){
+ mode=next;$("cameraTab").classList.toggle("active",next==="camera");$("uploadTab").classList.toggle("active",next==="upload");
+ $("cameraControls").hidden=next!=="camera";$("uploadControls").hidden=next!=="upload";
+ if(next==="camera"){$("reader").innerHTML='<div class="camera-placeholder"><strong>Ready when you are</strong><small>Start your camera to scan a code</small></div>';setStatus("Camera is off")}
+ else{$("reader").innerHTML='<div class="camera-placeholder"><strong>Upload a barcode image</strong><small>Choose a clear, well-lit image</small></div>';setStatus("Waiting for an image")}
+}
+$("startBtn").addEventListener("click",startCamera);$("stopBtn").addEventListener("click",stopCamera);
+$("cameraTab").addEventListener("click",async()=>{await stopCamera();switchMode("camera")});
+$("uploadTab").addEventListener("click",async()=>{await stopCamera();switchMode("upload")});
+$("fileInput").addEventListener("change",async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ if(!scanner)scanner=new Html5Qrcode("reader",{verbose:false,formatsToSupport:formats});
+ $("reader").innerHTML='<div class="camera-placeholder"><strong>Reading image…</strong><small>Looking for supported barcode formats</small></div>';
+ setStatus("Scanning uploaded image…");
+ try{const decoded=await scanner.scanFile(file,true);renderResult(decoded,"IMAGE SCAN");setStatus("Image scanned successfully",true)}
+ catch(err){$("reader").innerHTML='<div class="camera-placeholder"><strong>No readable code found</strong><small>Try a sharper image with the full barcode visible.</small></div>';setStatus("No barcode detected in this image")}
+ e.target.value="";
+});
+$("clearFile").addEventListener("click",()=>{ $("fileInput").value="";$("reader").innerHTML='<div class="camera-placeholder"><strong>Upload a barcode image</strong><small>Choose a clear, well-lit image</small></div>';showEmpty();setStatus("Waiting for an image")});
+$("clearHistory").addEventListener("click",()=>{history=[];renderHistory();toast("Scan history cleared")});
+window.addEventListener("pagehide",()=>{if(scanner&&running)scanner.stop().catch(()=>{})});
+})();
+</script>
+</body></html>
