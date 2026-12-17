@@ -10,7 +10,8 @@ import { Guilloche, TasksArt, CloudArt, BusArt, MailIllustration, RoleArt } from
 const projects = [
  {title:"Team Task Tracker & Automated Reporting System",desc:"A desktop workflow tool for tracking team tasks and sending automated daily email reports.",tech:["C#",".NET Framework","Windows Forms","SQL Server","SMTP"],type:"dashboard",number:"01"},
  {title:"High Availability AWS Infrastructure",desc:"A resilient cloud architecture designed around load balancing, scalable compute and reliable storage.",tech:["AWS","EC2","VPC","ELB","Auto Scaling","S3"],type:"cloud",number:"02"},
- {title:"Real-Time Bus Tracking System",desc:"A connected transport application bringing live GPS updates from an ESP32 device to a web interface.",tech:["React","Node.js","MongoDB","Firebase","ESP32"],type:"bus",number:"03"}
+ {title:"Real-Time Bus Tracking System",desc:"A connected transport application bringing live GPS updates from an ESP32 device to a web interface.",tech:["React","Node.js","MongoDB","Firebase","ESP32"],type:"bus",number:"03"},
+ {title:"ScanIQ — Smart Barcode Scanner",desc:"A browser-based barcode and QR scanner with camera and image upload, decoded content detection and food product lookup.",tech:["JavaScript","HTML5 QR Code","Open Food Facts API","Responsive UI"],type:"barcode",number:"04",live:"/barcode-scanner/",github:"https://github.com/manishjayadevadiga/manishjayadevadiga.github.io/tree/main/public/barcode-scanner"}
 ];
 const experience = [
  {date:"OCT 2025 — NOW",role:"Junior Software Developer",company:"Manipal Payment and Identity Solutions",place:"Manipal, Karnataka",current:true,points:["Developing enterprise applications, workflow automation, Windows Services, utilities and portals using C#/.NET.","Working with SQL Server, REST APIs and document-production technologies including Quadient Inspire.","Technical Lead for three trainee engineers, supporting task planning, code reviews and technical guidance."],tags:["C# / .NET","SQL Server","REST APIs","Quadient"]},
@@ -31,7 +32,7 @@ const skills = [
  {icon:Layers,color:"red",label:"06 / SPECIALISED",title:"Document technology",text:"Quadient Inspire · iTextSharp · Syncfusion"}
 ];
 
-const art = { dashboard: TasksArt, cloud: CloudArt, bus: BusArt };
+const BarcodeArt = () => <svg viewBox="0 0 620 330" role="img" aria-label="Barcode scanner illustration"><rect width="620" height="330" rx="18" fill="#102B22"/><circle cx="500" cy="70" r="120" fill="#214A38"/><rect x="112" y="45" width="396" height="240" rx="22" fill="#F7F8F2"/><rect x="138" y="72" width="344" height="42" rx="10" fill="#E5EBDD"/><circle cx="159" cy="93" r="5" fill="#A9C76C"/><rect x="174" y="88" width="126" height="10" rx="5" fill="#AAB7A5"/><rect x="142" y="137" width="336" height="112" rx="12" fill="#EAF0E5"/><g fill="#173B2C"><rect x="174" y="155" width="5" height="68"/><rect x="184" y="155" width="3" height="68"/><rect x="193" y="155" width="8" height="68"/><rect x="207" y="155" width="4" height="68"/><rect x="217" y="155" width="3" height="68"/><rect x="226" y="155" width="9" height="68"/><rect x="241" y="155" width="4" height="68"/><rect x="251" y="155" width="7" height="68"/><rect x="265" y="155" width="3" height="68"/><rect x="274" y="155" width="8" height="68"/><rect x="288" y="155" width="4" height="68"/><rect x="299" y="155" width="3" height="68"/><rect x="308" y="155" width="8" height="68"/><rect x="322" y="155" width="4" height="68"/><rect x="332" y="155" width="7" height="68"/><rect x="345" y="155" width="3" height="68"/><rect x="354" y="155" width="9" height="68"/><rect x="369" y="155" width="4" height="68"/><rect x="379" y="155" width="7" height="68"/><rect x="392" y="155" width="3" height="68"/><rect x="401" y="155" width="8" height="68"/><rect x="415" y="155" width="4" height="68"/></g><path d="M153 188h310" stroke="#B6E56D" stroke-width="3" stroke-dasharray="7 7"/><circle cx="457" cy="245" r="31" fill="#B6E56D"/><path d="m444 245 9 9 18-20" fill="none" stroke="#173B2C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>;\nconst art = { dashboard: TasksArt, cloud: CloudArt, bus: BusArt, barcode: BarcodeArt };
 const email = "manishjayadevadiga@gmail.com";
 const emailUrl = "https://mail.google.com/mail/?view=cm&fs=1&to=manishjayadevadiga%40gmail.com";
 const linkedin = "https://www.linkedin.com/in/manishjayadevadiga";
@@ -208,6 +209,10 @@ export default function App() {
             <div className="project-body">
               <h3>{p.title}</h3><p>{p.desc}</p>
               <div className="tags">{p.tech.map(t => <span key={t}>{t}</span>)}</div>
+              {(p.live || p.github) && <div className="project-links">
+                {p.live && <a className="project-link project-live" href={p.live} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={15} /></a>}
+                {p.github && <a className="project-link" href={p.github} target="_blank" rel="noreferrer"><Github size={15} /> Source code <ArrowUpRight size={15} /></a>}
+              </div>}
             </div>
           </article>); })}</div>
       </div></section>
