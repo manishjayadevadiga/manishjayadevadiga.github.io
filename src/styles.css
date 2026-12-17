@@ -413,13 +413,12 @@ img.frame-face{padding:0}
 /* Photography, videography and YouTube */
 .creative{background:radial-gradient(120% 70% at 50% 0,#1d3463,#0b1630 75%);color:#fff}
 .creative .heading p{color:#C9D6EE}
-.loves{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.loves article{background:#fff;color:var(--ink);border-radius:22px;overflow:hidden;transition:translate .25s}
-.loves article:hover{translate:0 -6px}
-.loves svg{width:100%;height:auto}
-.loves article>div{padding:18px 20px 22px}
-.loves h3{font-size:22px}
-.loves p{color:var(--muted);font-size:15.5px;margin-top:6px}
+.loves{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.loves article{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:14px;padding:10px;background:#fff;color:var(--ink);border-radius:16px;transition:translate .25s}
+.loves article:hover{translate:0 -4px}
+.loves svg{width:100%;height:auto;border-radius:10px}
+.loves h3{font-size:17px}
+.loves p{color:var(--muted);font-size:13px;line-height:1.4;margin-top:4px}
 .reel-head{display:flex;align-items:center;justify-content:space-between;margin:52px 0 20px;min-height:44px}
 .reel-head h3{font-size:28px}
 .reel-arrows{display:flex;gap:10px}
@@ -439,4 +438,5 @@ img.frame-face{padding:0}
 .btn-youtube{background:#E62117;color:#fff;margin-top:28px}
 .btn-youtube:hover{background:#c91b12}
 .yt-holder{position:fixed;left:-9999px;top:0;width:200px;height:200px;overflow:hidden}
-@media(max-width:800px){.loves{grid-template-columns:1fr}.reel-arrows{display:none}}
+@media(max-width:1050px){.loves{grid-template-columns:1fr}}
+@media(max-width:800px){.reel-arrows{display:none}}

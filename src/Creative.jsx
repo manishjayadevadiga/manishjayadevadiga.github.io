@@ -129,9 +129,7 @@ export default function Creative() {
               <span className="reel-play"><Play fill="currentColor" /></span>
             </span>
           </button>))}</div>}
-        {ids?.length === 0 && <div className="reel-fallback">
-          <iframe src={`https://www.youtube.com/embed/videoseries?list=${UPLOADS}`} title="Videos from Manish’s YouTube channel" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
-        </div>}
+        {ids?.length === 0 && <p className="reel-note">You can watch my latest videos on my YouTube channel.</p>}
         <a className="btn btn-youtube" href={CHANNEL} target="_blank" rel="noreferrer"><Youtube size={20} /> Visit my YouTube channel</a>
         <div className="yt-holder" ref={holder} aria-hidden="true" inert="" />
       </div>
