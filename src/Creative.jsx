@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Play, X, Youtube } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Heart, MessageCircle, Play, Share2, ThumbsUp, X, Youtube } from "lucide-react";
 import { pinnedVideos } from "./videos.js";
 
 const CHANNEL = "https://www.youtube.com/@manishjayadevadigaheroor";
@@ -83,6 +83,41 @@ const loves = [
   ["YouTube", "Where I share what I film and create.", TubeArt],
 ];
 
+const floaters = [Heart, ThumbsUp, MessageCircle, Heart, Share2, Heart, ThumbsUp, MessageCircle, Heart, ThumbsUp];
+const floatColors = ["#F0625D", "#5E86E8", "#FFB627", "#FF8AA0", "#0F9D8A"];
+
+function Video({ id, n, onPlay }) {
+  const [liked, setLiked] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const url = `https://www.youtube.com/watch?v=${id}`;
+  const share = async () => {
+    try {
+      if (navigator.share) return await navigator.share({ url });
+      await navigator.clipboard.writeText(url);
+      setCopied(true); setTimeout(() => setCopied(false), 1800);
+    } catch {}
+  };
+  return (
+    <div className="reel-item">
+      <button type="button" className="reel-open" onClick={() => onPlay(id)} aria-label={`Play video ${n}`}>
+        <span className="reel-lamp" />
+        <span className="reel-frame">
+          <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" />
+          <span className="reel-play"><Play fill="currentColor" /></span>
+        </span>
+      </button>
+      <div className="reel-actions">
+        <button type="button" className={liked ? "liked" : ""} aria-pressed={liked} onClick={() => setLiked(!liked)}>
+          <Heart size={18} fill={liked ? "currentColor" : "none"} /> {liked ? "Liked" : "Like"}
+          {liked && <span className="burst" aria-hidden="true">{[0, 1, 2, 3, 4].map(i => <Heart key={i} size={15} fill="currentColor" style={{ "--i": i }} />)}</span>}
+        </button>
+        <a href={url} target="_blank" rel="noreferrer"><MessageCircle size={18} /> Comment</a>
+        <button type="button" onClick={share}>{copied ? <Check size={18} /> : <Share2 size={18} />} {copied ? "Link copied" : "Share"}</button>
+      </div>
+    </div>
+  );
+}
+
 export default function Creative() {
   const [ids, setIds] = useState(pinnedVideos.length ? pinnedVideos : null);
   const [playing, setPlaying] = useState(null);
@@ -109,6 +144,8 @@ export default function Creative() {
 
   return (
     <section className="section creative" id="videos" ref={section}>
+      <div className="floaters" aria-hidden="true">{floaters.map((I, i) => (
+        <I key={i} size={20 + (i % 3) * 7} fill={I === Heart ? "currentColor" : "none"} style={{ left: `${4 + i * 9.5}%`, color: floatColors[i % 5], animationDelay: `${-i * 1.7}s`, animationDuration: `${13 + (i % 4) * 2.5}s` }} />))}</div>
       <div className="wrap">
         <div className="heading"><h2>Behind the lens</h2><p>When I’m not writing code, I’m usually taking photos, shooting video or working on my YouTube channel.</p></div>
         <div className="loves">{loves.map(([t, d, A]) => (
@@ -121,14 +158,7 @@ export default function Creative() {
           </div>}
         </div>
         {ids === null && <p className="reel-note">Loading videos…</p>}
-        {ids?.length > 0 && <div className="reel" ref={track}>{ids.map((id, i) => (
-          <button type="button" className="reel-item" key={id} onClick={() => setPlaying(id)} aria-label={`Play video ${i + 1}`}>
-            <span className="reel-lamp" />
-            <span className="reel-frame">
-              <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" />
-              <span className="reel-play"><Play fill="currentColor" /></span>
-            </span>
-          </button>))}</div>}
+        {ids?.length > 0 && <div className="reel" ref={track}>{ids.map((id, i) => <Video key={id} id={id} n={i + 1} onPlay={setPlaying} />)}</div>}
         {ids?.length === 0 && <p className="reel-note">You can watch my latest videos on my YouTube channel.</p>}
         <a className="btn btn-youtube" href={CHANNEL} target="_blank" rel="noreferrer"><Youtube size={20} /> Visit my YouTube channel</a>
         <div className="yt-holder" ref={holder} aria-hidden="true" inert="" />
