@@ -8,10 +8,10 @@ import { certificates } from "./certificates.js";
 import { Guilloche, TasksArt, CloudArt, BusArt, MailIllustration, RoleArt } from "./art.jsx";
 
 const projects = [
- {title:"Team Task Tracker & Automated Reporting System",desc:"A desktop workflow tool for tracking team tasks and sending automated daily email reports.",tech:["C#",".NET Framework","Windows Forms","SQL Server","SMTP"],type:"dashboard",number:"01"},
- {title:"High Availability AWS Infrastructure",desc:"A resilient cloud architecture designed around load balancing, scalable compute and reliable storage.",tech:["AWS","EC2","VPC","ELB","Auto Scaling","S3"],type:"cloud",number:"02"},
- {title:"Real-Time Bus Tracking System",desc:"A connected transport application bringing live GPS updates from an ESP32 device to a web interface.",tech:["React","Node.js","MongoDB","Firebase","ESP32"],type:"bus",number:"03"},
- {title:"ScanIQ — Smart Barcode Scanner",desc:"A browser-based barcode and QR scanner with camera and image upload, decoded content detection and food product lookup.",tech:["JavaScript","HTML5 QR Code","Open Food Facts API","Responsive UI"],type:"barcode",number:"04",live:"/barcode-scanner/",github:"https://github.com/manishjayadevadiga/manishjayadevadiga.github.io/tree/main/public/barcode-scanner"}
+ {title:"ScanIQ — Smart Barcode Scanner",desc:"A browser-based barcode and QR scanner with camera and image upload, decoded content detection and food product lookup.",tech:["JavaScript","HTML5 QR Code","Open Food Facts API","Responsive UI"],type:"barcode",number:"01",live:"/barcode-scanner/",github:"https://github.com/manishjayadevadiga/manishjayadevadiga.github.io/tree/main/public/barcode-scanner"},
+ {title:"Team Task Tracker & Automated Reporting System",desc:"A desktop workflow tool for tracking team tasks and sending automated daily email reports.",tech:["C#",".NET Framework","Windows Forms","SQL Server","SMTP"],type:"dashboard",number:"02"},,
+ {title:"High Availability AWS Infrastructure",desc:"A resilient cloud architecture designed around load balancing, scalable compute and reliable storage.",tech:["AWS","EC2","VPC","ELB","Auto Scaling","S3"],type:"cloud",number:"03"},,
+ {title:"Real-Time Bus Tracking System",desc:"A connected transport application bringing live GPS updates from an ESP32 device to a web interface.",tech:["React","Node.js","MongoDB","Firebase","ESP32"],type:"bus",number:"04"},
 ];
 const experience = [
  {date:"OCT 2025 — NOW",role:"Junior Software Developer",company:"Manipal Payment and Identity Solutions",place:"Manipal, Karnataka",current:true,points:["Developing enterprise applications, workflow automation, Windows Services, utilities and portals using C#/.NET.","Working with SQL Server, REST APIs and document-production technologies including Quadient Inspire.","Technical Lead for three trainee engineers, supporting task planning, code reviews and technical guidance."],tags:["C# / .NET","SQL Server","REST APIs","Quadient"]},
@@ -286,7 +286,7 @@ export default function App() {
       <Beyond contactUrl={emailUrl} />
 
     </main>
-    <footer className="footer wrap"><span>Designed with curiosity. Built with care.</span><span>© {new Date().getFullYear()} Manish Jaya Devadiga</span></footer>
+    <footer className="footer wrap"><span>Designed with curiosity. Built with care.</span></footer>
     {open && <div className="modal" role="dialog" aria-modal="true" aria-label={open.title} onClick={() => setOpen(null)}>
       <button aria-label="Close" autoFocus><X /></button>
       <div className="modal-cert credential-modal" onClick={e => e.stopPropagation()}>
