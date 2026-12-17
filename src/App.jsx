@@ -286,7 +286,7 @@ export default function App() {
       <Beyond contactUrl={emailUrl} />
 
     </main>
-    <footer className="footer wrap"><span>Designed with curiosity. Built with care.</span></footer>
+    <footer className="footer wrap"><span>Designed with creativity.</span></footer>
     {open && <div className="modal" role="dialog" aria-modal="true" aria-label={open.title} onClick={() => setOpen(null)}>
       <button aria-label="Close" autoFocus><X /></button>
       <div className="modal-cert credential-modal" onClick={e => e.stopPropagation()}>
