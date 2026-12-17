@@ -84,13 +84,13 @@ export default function GitActivity() {
           {months.map(([w, month]) => <text key={w} x={w * 16} y="12">{month}</text>)}
           {days.map((day, i) => {
             const week = Math.floor((i + offset) / 7);
-            return <rect key={day.date} className={"l" + day.level} x={week * 16} y={22 + ((i + offset) % 7) * 16} width="13" height="13" rx="4" style={{ animationDelay: week * 18 + "ms" }} onPointerEnter={() => setHover(day)} onPointerDown={() => setHover(day)} />;
+            return <rect key={day.date} className={"l" + (day.count === 0 ? 0 : day.count <= 3 ? 1 : day.count <= 6 ? 2 : day.count <= 9 ? 3 : 4)} x={week * 16} y={22 + ((i + offset) % 7) * 16} width="13" height="13" rx="4" style={{ animationDelay: week * 18 + "ms" }} onPointerEnter={() => setHover(day)} onPointerDown={() => setHover(day)} />;
           })}
         </svg>
       </div>
       <div className="git-foot">
         <span>{hover ? `${plural(hover.count, "contribution")} on ${fmt(hover.date, { day: "numeric", month: "short", year: "numeric" })}` : "Hover or tap a day for its contribution count"}</span>
-        <span className="git-legend" aria-label="Contribution intensity: no contributions, low, moderate, high, highest"><span className="git-legend-label">Less</span><span className="git-legend-levels">{[0, 1, 2, 3, 4].map((level) => <i key={level} className={"l" + level} title={["No contributions", "Low activity", "Moderate activity", "High activity", "Highest activity"][level]} aria-label={["No contributions", "Low activity", "Moderate activity", "High activity", "Highest activity"][level]} />)}</span><span className="git-legend-label">More</span></span>
+        <span className="git-legend" aria-label="Contribution intensity: no contributions, low, moderate, high, highest"><span className="git-legend-levels">{["0", "1–3", "4–6", "7–9", "10+‎"].map((range, level) => <span className="git-legend-item" key={level}><i className={"l" + level} title={`${range} contributions per day`} aria-label={`${range} contributions per day`} /><small>{range}</small></span>)}</span></span>
       </div>
     </>;
   }
