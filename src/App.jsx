@@ -5,7 +5,7 @@ import Creative from "./Creative.jsx";
 import Skills from "./Skills.jsx";
 import Beyond from "./Beyond.jsx";
 import { certificates } from "./certificates.js";
-import { Guilloche, Developer, TasksArt, CloudArt, BusArt, MailIllustration, RoleArt } from "./art.jsx";
+import { Guilloche, TasksArt, CloudArt, BusArt, MailIllustration, RoleArt } from "./art.jsx";
 
 const projects = [
  {title:"Team Task Tracker & Automated Reporting System",desc:"A desktop workflow tool for tracking team tasks and sending automated daily email reports.",tech:["C#",".NET Framework","Windows Forms","SQL Server","SMTP"],type:"dashboard",number:"01"},
@@ -62,16 +62,18 @@ function IdCard() {
   return (
     <div className="id-stage" onPointerMove={move} onPointerLeave={leave}>
       <Guilloche className="rosette" />
+      <div className="id-swing">
       <div className="lanyard" />
       <div className="id-card">
         <div className="id-slot" />
-        <div className="id-photo"><Developer /></div>
+        <div className="id-photo"><img src="/manish.webp" alt="Manish Jaya Devadiga" width="800" height="641" /></div>
         <h2>Manish Jaya Devadiga</h2>
         <p>Junior Software Developer</p>
         <div className="id-row">
           <span className="chip" aria-hidden="true"><i /><i /><i /></span>
           <span className="id-stack">C#, .NET, SQL Server, AWS</span>
         </div>
+      </div>
       </div>
     </div>
   );
