@@ -271,15 +271,23 @@ svg .a-bar{transform-origin:bottom;animation:bar 3.2s ease-in-out infinite}
 .git-grid text{font-size:11px;fill:var(--muted)}
 .git-grid rect{opacity:0;transform-box:fill-box;transform-origin:center}
 .git-grid.on rect{animation:cell .45s ease both}
-.git-grid rect:hover{stroke:var(--gold);stroke-width:2}
+.git-grid rect:hover{stroke:#216E39;stroke-width:2}
 @keyframes cell{from{opacity:0;scale:.2}to{opacity:1;scale:1}}
-.l0{fill:#EBF0FA;background:#EBF0FA}.l1{fill:#B7CBF3;background:#B7CBF3}.l2{fill:#7FA0E6;background:#7FA0E6}.l3{fill:#2B59C3;background:#2B59C3}.l4{fill:#14213D;background:#14213D}
+/* GitHub's familiar green contribution palette */
+.l0{fill:#EBEDF0;background:#EBEDF0}.l1{fill:#9BE9A8;background:#9BE9A8}.l2{fill:#40C463;background:#40C463}.l3{fill:#30A14E;background:#30A14E}.l4{fill:#216E39;background:#216E39}
 .git-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--muted)}
 .git-legend{display:flex;align-items:center;gap:5px}
 .git-legend i{width:13px;height:13px;border-radius:4px}
 .git-link{margin-top:20px}
 .git-note{color:var(--muted)}
-@media(prefers-reduced-motion:reduce){.git-grid rect{opacity:1}}
+.git-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px}
+.git-updated{font-size:12px;color:var(--muted)}
+.git-refresh{display:inline-flex;align-items:center;gap:7px;border:1px solid #d8e1dc;border-radius:999px;background:#f5faf6;color:#216e39;padding:8px 13px;font:600 13px "Public Sans",sans-serif;cursor:pointer;transition:background .2s,transform .2s}
+.git-refresh:hover:not(:disabled){background:#e5f5e9;transform:translateY(-1px)}
+.git-refresh:disabled{opacity:.65;cursor:wait}
+.git-spinning{animation:git-spin .8s linear infinite}
+@keyframes git-spin{to{rotate:360deg}}
+@media(prefers-reduced-motion:reduce){.git-grid rect{opacity:1}.git-spinning{animation:none}}
 
 /* Certificate wall */
 .cert-room{background:radial-gradient(120% 70% at 50% 0,#1d3463,#0b1630 75%);color:#fff}
