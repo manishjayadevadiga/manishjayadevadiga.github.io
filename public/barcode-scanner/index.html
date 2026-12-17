@@ -12,7 +12,7 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#203b2b 0,transparent 34%),var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;min-height:100vh}a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
 header{height:76px;border-bottom:1px solid #ffffff12;display:flex;align-items:center}.nav{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;letter-spacing:-.5px}.brand-mark{width:36px;height:36px;border-radius:11px;background:var(--lime);display:grid;place-items:center;color:#142017}.brand-mark svg{width:22px}.back{font-size:13px;color:var(--muted);text-decoration:none}.back:hover{color:var(--lime)}
 .hero{padding:55px 0 28px}.eyebrow{font:11px "DM Mono",monospace;letter-spacing:2px;color:var(--lime);text-transform:uppercase}.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.03;letter-spacing:-3px;margin:14px 0}.hero h1 span{color:var(--lime)}.hero p{color:var(--muted);max-width:630px;line-height:1.7;margin:0}
-.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;padding:20px 0 65px}.panel{background:linear-gradient(145deg,#1b2a22,#152019);border:1px solid var(--line);border-radius:22px;padding:22px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.panel h2{font-size:17px;margin:0;letter-spacing:-.3px}.step{font:11px "DM Mono",monospace;color:var(--lime)}
+.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;padding:20px 0 65px}.scanner-stage{position:relative}.scan-overlay{position:absolute;z-index:5;left:12px;right:12px;bottom:12px;padding:13px 15px;border:1px solid #c5f36b80;border-radius:13px;background:rgba(12,23,16,.94);box-shadow:0 10px 30px #0008;backdrop-filter:blur(10px)}.scan-overlay[hidden]{display:none}.scan-overlay strong{display:block;color:var(--lime);font:11px "DM Mono",monospace;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}.scan-overlay span{display:block;color:var(--text);font-size:13px;font-weight:700;line-height:1.45;overflow-wrap:anywhere;max-height:3.2em;overflow:hidden}.panel{background:linear-gradient(145deg,#1b2a22,#152019);border:1px solid var(--line);border-radius:22px;padding:22px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.panel h2{font-size:17px;margin:0;letter-spacing:-.3px}.step{font:11px "DM Mono",monospace;color:var(--lime)}
 .tabs{display:flex;gap:7px;padding:5px;background:#0e1712;border-radius:12px;margin-bottom:16px}.tab{border:0;border-radius:9px;background:transparent;color:var(--muted);padding:10px 13px;font:600 12px Manrope;cursor:pointer;flex:1}.tab.active{background:var(--lime);color:#142017}
 #reader{width:100%;min-height:245px;border:1px dashed #53695a;border-radius:15px;overflow:hidden;background:#0c130f;display:grid;place-items:center}#reader video{object-fit:cover;border-radius:12px}#reader img{max-width:100%}#reader__dashboard_section_csr button,#reader__dashboard_section_fsr button{background:var(--lime)!important;color:#132018!important;border:0!important;border-radius:8px!important;padding:9px 12px!important;font:600 12px Manrope!important}#reader__status_span{color:var(--muted)!important;font:12px Manrope!important}
 .camera-placeholder{text-align:center;padding:35px 18px;color:var(--muted)}.camera-placeholder svg{width:38px;height:38px;color:var(--lime);margin-bottom:10px}.camera-placeholder strong{display:block;color:var(--text);font-size:14px}.camera-placeholder small{display:block;margin-top:6px;font-size:12px}
@@ -35,7 +35,7 @@ footer{border-top:1px solid #ffffff12;padding:20px 0 30px;color:var(--muted);fon
 <div class="panel">
 <div class="panel-head"><h2>Scanner</h2><span class="step">01 / INPUT</span></div>
 <div class="tabs"><button class="tab active" id="cameraTab">Live camera</button><button class="tab" id="uploadTab">Upload image</button></div>
-<div id="reader"><div class="camera-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h3l2-3h8l2 3h3v13H3z"/><circle cx="12" cy="13" r="4"/></svg><strong>Ready when you are</strong><small>Start your camera to scan a code</small></div></div>
+<div class="scanner-stage"><div id="reader"><div class="camera-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h3l2-3h8l2 3h3v13H3z"/><circle cx="12" cy="13" r="4"/></svg><strong>Ready when you are</strong><small>Start your camera to scan a code</small></div></div><div class="scan-overlay" id="scanOverlay" hidden aria-live="polite"><strong id="scanOverlayTitle">Code detected</strong><span id="scanOverlayText"></span></div></div>
 <div class="controls" id="cameraControls"><button class="btn primary" id="startBtn">◎ Start camera</button><button class="btn secondary" id="stopBtn" disabled>Stop camera</button></div>
 <div class="controls" id="uploadControls" hidden><label class="btn primary upload">↑ Choose barcode image<input id="fileInput" type="file" accept="image/*"></label><button class="btn secondary" id="clearFile">Clear</button></div>
 <div class="status"><i class="dot" id="statusDot"></i><span id="statusText">Camera is off · Your camera is only used when you start scanning.</span></div>
@@ -48,7 +48,7 @@ footer{border-top:1px solid #ffffff12;padding:20px 0 30px;color:var(--muted);fon
 </div>
 </section>
 </main>
-<footer class="wrap"><span><span class="footbrand">ScanIQ</span> · Built by Manish Jaya Devadiga</span><span>Barcode decoding happens in your browser. Product data provided by Open Food Facts.</span></footer>
+<footer class="wrap"><span><span class="footbrand">ScanIQ</span> · Built by Manish Jaya Devadiga</span><span>Camera scanning runs in your browser.</span></footer>
 <div class="toast" id="toast">Copied to clipboard</div>
 <script>
 (() => {
@@ -83,6 +83,7 @@ async function lookupProduct(code,box){
   const data=await res.json();
   if(data.status!==1||!data.product){box.innerHTML='<div class="product"><span class="meta-label">PRODUCT LOOKUP</span><p class="lookup-note">No matching food product was found in Open Food Facts. The barcode itself was decoded successfully.</p><p class="lookup-note"><a href="https://www.google.com/search?q='+encodeURIComponent(code)+'" target="_blank" rel="noopener">Search this code on the web ↗</a></p></div>';return}
   const p=data.product;
+  $("scanOverlay").hidden=false;$("scanOverlayTitle").textContent="Product found";$("scanOverlayText").textContent=(p.product_name||"Product details found")+" · "+code;
   box.innerHTML='<div class="product"><span class="meta-label">PRODUCT MATCH · OPEN FOOD FACTS</span><div class="product-head" style="margin-top:12px">'+(p.image_url?'<img class="product-img" src="'+escapeAttr(p.image_url)+'" alt="Product image" loading="lazy">':'')+'<div><h3>'+escapeHtml(p.product_name||"Name not provided")+'</h3><p>'+escapeHtml([p.brands,p.quantity].filter(Boolean).join(" · ")||"Brand and quantity not listed")+'</p></div></div><div class="product-grid">'+(p.categories?'<div><span class="meta-label">CATEGORIES</span><b>'+escapeHtml(p.categories.split(",").slice(0,3).join(", "))+'</b></div>':'')+(p.countries?'<div><span class="meta-label">COUNTRIES</span><b>'+escapeHtml(p.countries)+'</b></div>':'')+(p.nutriscore_grade?'<div><span class="meta-label">NUTRI-SCORE</span><b>'+escapeHtml(p.nutriscore_grade.toUpperCase())+'</b></div>':'')+(p.ecoscore_grade?'<div><span class="meta-label">ECO-SCORE</span><b>'+escapeHtml(p.ecoscore_grade.toUpperCase())+'</b></div>':'')+'</div>'+(p.ingredients_text?'<p class="lookup-note"><b>Ingredients:</b> '+escapeHtml(p.ingredients_text.slice(0,500))+'</p>':'')+'<p class="lookup-note">Product information is community-contributed and may be incomplete or outdated. <a href="https://world.openfoodfacts.org/product/'+encodeURIComponent(code)+'" target="_blank" rel="noopener">View source ↗</a></p></div>';
  }catch(e){box.innerHTML='<div class="product"><span class="meta-label">PRODUCT LOOKUP</span><p class="lookup-note">Product lookup is temporarily unavailable. Your decoded barcode data is still shown above.</p></div>'}
 }
@@ -97,6 +98,7 @@ function renderHistory(){
 async function renderResult(text,format,remember=true){
  lastText=text;
  const isProduct=/^(\d{8}|\d{12,14})$/.test(text);
+ $("scanOverlay").hidden=false;$("scanOverlayTitle").textContent=isProduct?"Barcode detected":"Code detected";$("scanOverlayText").textContent=text;
  $("result").innerHTML='<div class="result-top"><span class="format">'+escapeHtml(format||"DECODED")+'</span><div class="result-actions"><button class="icon-btn" id="copyResult">Copy</button></div></div><div class="raw-label">DECODED CONTENT</div><div class="raw">'+escapeHtml(text)+'</div><div class="classification">'+classify(text)+'</div><div id="productBox"></div>';
  $("copyResult").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(text);toast("Copied to clipboard")}catch(e){toast("Clipboard access unavailable")}});
  if(remember)addHistory(text,format||"CODE");
@@ -120,7 +122,7 @@ function switchMode(next){
  mode=next;$("cameraTab").classList.toggle("active",next==="camera");$("uploadTab").classList.toggle("active",next==="upload");
  $("cameraControls").hidden=next!=="camera";$("uploadControls").hidden=next!=="upload";
  if(next==="camera"){$("reader").innerHTML='<div class="camera-placeholder"><strong>Ready when you are</strong><small>Start your camera to scan a code</small></div>';setStatus("Camera is off")}
- else{$("reader").innerHTML='<div class="camera-placeholder"><strong>Upload a barcode image</strong><small>Choose a clear, well-lit image</small></div>';setStatus("Waiting for an image")}
+ else{$("scanOverlay").hidden=true;$("reader").innerHTML='<div class="camera-placeholder"><strong>Upload a barcode image</strong><small>Choose a clear, well-lit image</small></div>';setStatus("Waiting for an image")}
 }
 $("startBtn").addEventListener("click",startCamera);$("stopBtn").addEventListener("click",stopCamera);
 $("cameraTab").addEventListener("click",async()=>{await stopCamera();switchMode("camera")});
