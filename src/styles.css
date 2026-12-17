@@ -125,7 +125,7 @@ button.cert-img{cursor:zoom-in}
 .contact ul{list-style:none;padding:0;margin-top:28px;display:grid;gap:8px}
 .contact li a{overflow-wrap:anywhere;text-underline-offset:4px}
 .contact-art svg{width:100%;max-width:360px;margin-inline:auto}
-.footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:0 38px;font-size:14px;color:var(--muted)}
+.footer{display:flex;justify-content:center;align-items:center;text-align:center;gap:12px;flex-wrap:wrap;padding-block:0 38px;font-size:14px;color:var(--muted)}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(10,17,34,.88);display:grid;place-items:center;padding:24px}
 .modal img{max-width:100%;max-height:88svh;border-radius:12px}
 .modal button{position:absolute;top:16px;right:16px;background:#fff;border:0;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
