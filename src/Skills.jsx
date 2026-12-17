@@ -4,7 +4,7 @@ import { AppWindow, ArchiveRestore, Calculator, Cloud, Cog, Cpu, Database, FileC
 // A string is a logo file in public/skills/. A component is used where no logo is available.
 const groups = [
   ["Programming", [["C#", "csharp"], ["SQL", Database], ["JavaScript", "javascript"], ["Python", "python"]]],
-  ["Web development", [["HTML", "html5"], ["CSS", "css3"], ["JavaScript", "javascript"], ["React", "react"], ["Node.js", "nodejs"], ["REST APIs", Webhook]]],
+  ["Web development", [["HTML", "html5"], ["CSS", "css3"], ["JavaScript", "javascript"], ["REST APIs", Webhook]]],
   ["Application development", [[".NET Framework", "dot-net"], ["ASP.NET", "dot-net"], ["Windows Forms", AppWindow], ["Console applications", Terminal], ["Windows Services", Cog]]],
   ["Databases", [["SQL Server", "microsoftsqlserver"], ["MongoDB", "mongodb"], ["Firebase", "firebase"]]],
   ["Cloud and IoT", [["AWS", "amazonwebservices"], ["EC2", Server], ["VPC", Network], ["S3", HardDrive], ["ELB", Waypoints], ["Auto Scaling", Scale], ["ESP32", Cpu]]],
