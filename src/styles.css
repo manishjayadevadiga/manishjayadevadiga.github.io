@@ -509,3 +509,23 @@ img.frame-face{padding:0}
 
 /* ScanIQ project links */
 .project-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.project-link{display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;background:#14213D;color:#fff;text-decoration:none;font-size:13px;font-weight:600}.project-link:hover{background:#263d67}.project-live{background:#F6C453;color:#14213D}.project-live:hover{background:#ffd575}
+
+
+/* Mobile hero ID card visibility */
+@media(max-width:800px){
+  .hero{overflow:visible}
+  .hero-grid{overflow:visible}
+  .id-stage{width:100%;min-height:0;padding:22px 0 12px;overflow:visible}
+  .id-swing{width:min(310px,calc(100vw - 56px));max-width:100%;margin-inline:auto}
+  .id-card{padding:17px 18px 21px;overflow:visible}
+  .id-photo{max-height:260px}
+  .id-photo img{width:100%;height:auto;object-fit:cover}
+  .id-row{gap:12px;flex-wrap:nowrap}
+  .chip{display:grid;visibility:visible;opacity:1;flex:0 0 50px;min-width:50px;background:#FFB627;border:1px solid #D99500;box-shadow:0 3px 8px rgba(20,33,61,.16)}
+  .id-stack{min-width:0}
+}
+@media(max-width:380px){
+  .id-swing{width:calc(100vw - 44px)}
+  .id-card h2{font-size:22px}
+  .id-stack{font-size:12px}
+}
