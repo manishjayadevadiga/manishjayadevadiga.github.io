@@ -3,8 +3,9 @@ import { ArrowUpRight, Download, Github, Linkedin, Mail, Code2, Cloud, Database,
 import GitActivity from "./GitActivity.jsx";
 import Creative from "./Creative.jsx";
 import Skills from "./Skills.jsx";
+import Beyond from "./Beyond.jsx";
 import { certificates } from "./certificates.js";
-import { Guilloche, Developer, TasksArt, CloudArt, BusArt, CreativeArt, MailIllustration, RoleArt } from "./art.jsx";
+import { Guilloche, Developer, TasksArt, CloudArt, BusArt, MailIllustration, RoleArt } from "./art.jsx";
 
 const projects = [
  {title:"Team Task Tracker & Automated Reporting System",desc:"A desktop workflow tool for tracking team tasks and sending automated daily email reports.",tech:["C#",".NET Framework","Windows Forms","SQL Server","SMTP"],type:"dashboard",number:"01"},
@@ -143,7 +144,7 @@ export default function App() {
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
     }), { threshold: 0.08 });
-    document.querySelectorAll(".heading, .about, .project, .role, .education article, .cert-wall, .skill-groups article, .beyond-grid, .contact").forEach(el => {
+    document.querySelectorAll(".heading, .about, .project, .role, .education article, .cert-wall, .skill-groups article, .life-tile, .life-cta, .contact").forEach(el => {
       el.classList.add("reveal"); io.observe(el);
     });
     return () => io.disconnect();
@@ -274,22 +275,7 @@ export default function App() {
 
       <Creative />
 
-      <section className="section beyond"><div className="wrap beyond-grid">
-        <div className="beyond-art"><CreativeArt /></div>
-        <div className="beyond-copy">
-          <span className="beyond-kicker">A little more about me ·  beyond the IDE</span>
-          <h2>Curiosity isn’t limited to code.</h2>
-          <p>Leadership, sport and art have shaped how I collaborate, solve problems and see the world. They’re part of the developer I am today.</p>
-          <div className="beyond-highlights">
-            <article><b>IEEE</b><span>Student committee member</span></article>
-            <article><b>Leadership</b><span>School & college pupil leader</span></article>
-            <article><b>Recognition</b><span>Student of the Year</span></article>
-            <article><b>Sport</b><span>Sports champion</span></article>
-            <article className="wide"><b>Art & design</b><span>Multiple inter- and intra-school drawing and painting wins</span></article>
-          </div>
-          <a className="beyond-cta" href={emailUrl} {...ext}>Have a project in mind? <strong>Let’s talk <ArrowUpRight size={17} /></strong></a>
-        </div>
-      </div></section>
+      <Beyond contactUrl={emailUrl} />
 
     </main>
     <footer className="footer wrap"><span>Designed with curiosity. Built with care.</span><span>© {new Date().getFullYear()} Manish Jaya Devadiga</span></footer>
