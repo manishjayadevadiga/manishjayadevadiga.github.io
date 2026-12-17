@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { ArrowUpRight, Download, Github, Linkedin, Mail, Code2, Cloud, Database, Layers, Menu, X, GraduationCap } from "lucide-react";
 import GitActivity from "./GitActivity.jsx";
+import Creative from "./Creative.jsx";
 import { certificates } from "./certificates.js";
 import { Guilloche, Developer, TasksArt, CloudArt, BusArt, CreativeArt, MailIllustration, RoleArt } from "./art.jsx";
 
@@ -84,7 +85,7 @@ const issuerBadges = {
   "Coursera — University of Michigan": { label:"Co", accent:"#1769AA", background:"#E4F2FB" },
   "BitDegree": { label:"BD", accent:"#7054B7", background:"#F0EBFC" },
   "Google": { label:"G", accent:"#4285F4", background:"#EAF1FE" },
-  "be ser0x": { label:"AI", accent:"#7054B7", background:"#F0EBFC" },
+  "be10X": { label:"AI", accent:"#7054B7", background:"#F0EBFC" },
   "JS Academy - India": { label:"JS", accent:"#B98000", background:"#FFF4CF" },
   "Learnmall": { label:"LM", accent:"#16834A", background:"#E4F4E9" },
   "Shri Madhwa Vadiraja Institute of Technology & Management": { label:"SMV", accent:"#2767C7", background:"#E8F0FE" },
@@ -152,7 +153,7 @@ export default function App() {
     addEventListener("keydown", k);
     return () => removeEventListener("keydown", k);
   }, [open]);
-  const links = [["story", "About"], ["work", "Projects"], ["journey", "Experience"], ["education", "Education"], ["certificates", "Credentials"], ["toolkit", "Skills"]];
+  const links = [["story", "About"], ["work", "Projects"], ["journey", "Experience"], ["education", "Education"], ["certificates", "Credentials"], ["toolkit", "Skills"], ["videos", "Videos"]];
   if (loading) return <Loader />;
   return <>
     <header className="header"><nav className="wrap nav">
@@ -273,6 +274,8 @@ export default function App() {
       </section>
 
       <GitActivity />
+
+      <Creative />
 
       <section className="section beyond"><div className="wrap beyond-grid">
         <div className="beyond-art"><CreativeArt /></div>
