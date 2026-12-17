@@ -89,8 +89,8 @@ export default function GitActivity() {
         </svg>
       </div>
       <div className="git-foot">
-        <span>{hover ? `${plural(hover.count, "contribution")} on ${fmt(hover.date, { day: "numeric", month: "short", year: "numeric" })}` : "Hover or tap a day for details"}</span>
-        <span className="git-legend">Less {[0, 1, 2, 3, 4].map(level => <i key={level} className={"l" + level} />)} More</span>
+        <span>{hover ? `${plural(hover.count, "contribution")} on ${fmt(hover.date, { day: "numeric", month: "short", year: "numeric" })}` : "Hover or tap a day for its contribution count"}</span>
+        <span className="git-legend" aria-label="Contribution intensity: no contributions, low, moderate, high, highest"><span className="git-legend-label">Less</span><span className="git-legend-levels">{[0, 1, 2, 3, 4].map((level) => <i key={level} className={"l" + level} title={["No contributions", "Low activity", "Moderate activity", "High activity", "Highest activity"][level]} aria-label={["No contributions", "Low activity", "Moderate activity", "High activity", "Highest activity"][level]} />)}</span><span className="git-legend-label">More</span></span>
       </div>
     </>;
   }
